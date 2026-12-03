@@ -8,7 +8,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Fit Girls · Força feminina que transforma">
 <meta property="og:description" content="Academia 100% feminina e modelo de franquia Fit Girls.">
-<meta property="og:image" content="https://minedigital.com.br/fitgirls/assets/hero-poster.jpg">
+<meta property="og:image" content="https://minedigital.com.br/fitgirls/assets/videos/institucional-poster.jpg">
 <meta property="og:url" content="https://minedigital.com.br/fitgirls/">
 <meta name="description" content="Academia 100% feminina e modelo de franquia Fit Girls.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -521,6 +521,15 @@ footer{background:var(--graphite);color:rgba(255,255,255,.7);padding:70px 0 34px
 .hero-title{align-items:flex-start;text-align:left;padding-left:max(var(--gut),calc((100% - var(--max)) / 2 + var(--gut)));padding-right:var(--gut)}
 .hero-title .hero-ctas{justify-content:flex-start}
 .hero-title .hero-sub{max-width:520px}
+/* capa do vídeo institucional: texto discreto embaixo, o vídeo é o protagonista */
+@media (min-width:821px){
+  .hero-title{justify-content:flex-end;padding-bottom:calc(var(--railH) + 30px)}
+  .hero-title .hero-kicker{margin-bottom:16px}
+  .hero-title h1{font-size:clamp(40px,min(4.4vw,7.6vh),80px);line-height:.9}
+  .hero-title .script{font-size:clamp(40px,min(4.2vw,7.2vh),76px)}
+  .hero-title .hero-sub{font-size:14.5px;max-width:400px;margin-top:14px;line-height:1.55}
+  .hero-title .hero-ctas{margin-top:20px}
+}
 .hs.camp::after,.hs.vid::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(40,12,58,.82) 0%,rgba(55,18,80,.45) 45%,rgba(55,18,80,0) 75%)}
 .hero-stage{position:absolute;inset:0;z-index:2}
 .hs-txt{visibility:hidden;pointer-events:none;transition:visibility 0s .9s}
@@ -572,6 +581,12 @@ footer{background:var(--graphite);color:rgba(255,255,255,.7);padding:70px 0 34px
 .vm-close{position:absolute;top:14px;right:14px;z-index:2;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;background:rgba(255,255,255,.18);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.35);transition:background .3s}
 .vm-close:hover{background:var(--magenta)}
 @media (max-width:520px){.vmodal{padding:0}.vm-box{height:100svh;width:100%;border-radius:0;aspect-ratio:auto}}
+.vm-box.wide{aspect-ratio:16/9;height:auto;width:min(92vw,1280px,calc(88vh * 16 / 9))}
+@media (max-width:520px){.vm-box.wide{height:auto;width:100%;aspect-ratio:16/9}}
+.btn-glass{background:rgba(255,255,255,.14);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.4);color:#fff}
+.btn-glass .arr{background:#fff;color:var(--magenta)}
+.btn-glass:hover{background:rgba(255,255,255,.24)}
+.btn-glass:hover .arr{transform:scale(1.08)}
 
 /* ---------- vídeos em loop tipo GIF (história) ---------- */
 .loop-media{overflow:hidden;background-size:cover;background-position:center}
@@ -658,7 +673,7 @@ footer{background:var(--graphite);color:rgba(255,255,255,.7);padding:70px 0 34px
   .hs .ph{background-position:var(--posm,var(--pos,center));background-size:var(--zm,cover)}
   .hs .ph.mt{-webkit-mask-image:none;mask-image:none}
   .hs .ph.mtm{-webkit-mask-image:linear-gradient(180deg,transparent var(--mtm),#000 calc(var(--mtm) + 26px));mask-image:linear-gradient(180deg,transparent var(--mtm),#000 calc(var(--mtm) + 26px))}
-  .hero-video{object-position:50% 0%}
+  .hero-video{object-position:50% 0%;top:-13%;height:113%}
   .rail-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 calc(var(--gut) * -1);padding:0 var(--gut);scroll-padding:0 var(--gut)}
   .rail-track::-webkit-scrollbar{display:none}
   .tab{flex:0 0 min(64vw,240px);scroll-snap-align:start}
@@ -666,7 +681,11 @@ footer{background:var(--graphite);color:rgba(255,255,255,.7);padding:70px 0 34px
   .camp-frame{display:none}
   .hs.retrato .ph{filter:saturate(1.1) brightness(.85);transform:scale(1.05)}
   .hs.retrato.on .ph{transform:scale(1)}
-  .hs.camp::after{background:linear-gradient(180deg,rgba(40,12,58,.2) 0%,rgba(40,12,58,.35) 40%,rgba(40,12,58,.88) 85%)}
+  .hs.camp::after,.hs.vid::after{background:linear-gradient(180deg,rgba(40,12,58,.2) 0%,rgba(40,12,58,.35) 40%,rgba(40,12,58,.88) 85%)}
+  .hero-title{justify-content:flex-end;padding-bottom:calc(var(--railH) + 8px)}
+  .hero-title .hero-kicker{margin-bottom:12px}
+  .hero-title .hero-sub{font-size:13.5px;margin-top:12px;line-height:1.5}
+  .hero-title .hero-ctas{margin-top:16px;gap:8px}
   .camp-l{align-items:flex-end;padding-bottom:calc(var(--railH) + 8px)}
   .camp-in{gap:14px}
   .camp-h{font-size:clamp(44px,14vw,80px)}
@@ -742,8 +761,8 @@ footer{background:var(--graphite);color:rgba(255,255,255,.7);padding:70px 0 34px
   .mod .meta h4{font-size:16px}
   .hero-ctas .btn{width:100%;justify-content:space-between}
   .nav-cta .btn .lbl-long{display:none}
-  .hero-title .script{font-size:15vw;margin-top:-.2em}
-  .hero-title h1{font-size:16.5vw}
+  .hero-title .script{font-size:10.5vw;margin-top:-.2em}
+  .hero-title h1{font-size:11.5vw}
   .hero-kicker{margin-bottom:22px;font-size:10px}
 }
 .chap-img{display:none}
@@ -783,7 +802,7 @@ footer{background:var(--graphite);color:rgba(255,255,255,.7);padding:70px 0 34px
 <!-- ================= ATO 1 · HERO ================= -->
 <section class="hero" id="hero">
   <div class="hero-media" id="heroMedia">
-    <div class="hs vid on" data-i="0"><video class="hero-video" autoplay muted loop playsinline preload="auto" poster="assets/hero-poster.jpg"><source src="assets/hero.mp4" type="video/mp4"></video></div>
+    <div class="hs vid on" data-i="0"><video class="hero-video" autoplay muted loop playsinline preload="auto" poster="assets/videos/institucional-poster.jpg"><source src="assets/videos/institucional-bg.mp4" type="video/mp4"></video></div>
   </div>
   <div class="hero-stage" id="heroStage">
     <div class="hero-title hs-txt on" id="heroTitle" data-i="0">
@@ -792,6 +811,7 @@ footer{background:var(--graphite);color:rgba(255,255,255,.7);padding:70px 0 34px
       <p class="hero-sub ani">Treino, acolhimento e uma comunidade que te impulsiona a continuar. Há 6 anos transformando corpo, autoestima e a vida de mulheres.</p>
       <div class="hero-ctas ani">
         <a href="https://wa.me/554491383555?text=Ol%C3%A1!%20Quero%20conhecer%20a%20Fit%20Girls." target="_blank" rel="noopener" class="btn btn-pink">Quero conhecer a Fit<span class="arr"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4m0 0H6m6 0v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+        <button type="button" class="btn btn-glass" data-video="assets/videos/institucional.mp4" data-poster="assets/videos/institucional-poster.jpg" data-wide>Assistir ao vídeo<span class="arr"><svg width="14" height="14" viewBox="0 0 20 20"><path d="M7 5l8 5-8 5z" fill="currentColor"/></svg></span></button>
       </div>
     </div>
   </div>
@@ -805,7 +825,7 @@ footer{background:var(--graphite);color:rgba(255,255,255,.7);padding:70px 0 34px
       </div>
     </div>
     <div class="rail-track" id="railTrack">
-      <button type="button" class="tab on" data-i="0" style="--d:9s"><span class="tb-img" style="background-image:url(assets/hero-poster.jpg)"></span><span class="tb-tx"><small>Conheça a Fit</small><b>Força feminina</b></span><span class="tb-bar"><i></i></span></button>
+      <button type="button" class="tab on" data-i="0" style="--d:12s"><span class="tb-img" style="background-image:url(assets/videos/institucional-poster.jpg);background-position:center 25%"></span><span class="tb-tx"><small>Conheça a Fit</small><b>Força feminina</b></span><span class="tb-bar"><i></i></span></button>
     </div>
   </div>
 </section>
@@ -1419,7 +1439,7 @@ footer{background:var(--graphite);color:rgba(255,255,255,.7);padding:70px 0 34px
 
   /* ---- hero slideshow (placeholder do vídeo) ---- */
   const hv=document.querySelector('.hero-video');
-  if(hv&&window.matchMedia('(max-width:820px)').matches){hv.poster='assets/hero-m-poster.jpg';hv.querySelector('source').src='assets/hero-m.mp4';hv.load();if(!reduced){const p=hv.play();if(p&&p.catch)p.catch(()=>{})}}
+  if(hv&&window.matchMedia('(max-width:820px)').matches){hv.poster='assets/videos/institucional-m-poster.jpg';hv.querySelector('source').src='assets/videos/institucional-m.mp4';hv.load();if(!reduced){const p=hv.play();if(p&&p.catch)p.catch(()=>{})}}
   if(hv&&reduced){hv.removeAttribute('autoplay');hv.pause()}
 
   /* ---- nav state ---- */
@@ -1564,9 +1584,10 @@ footer{background:var(--graphite);color:rgba(255,255,255,.7);padding:70px 0 34px
 
   /* ---- player dos depoimentos em vídeo ---- */
   const vm=document.getElementById('vModal'), vv=document.getElementById('vmVideo'); let lastCard=null;
-  function openVideo(card){lastCard=card;vv.poster=card.dataset.poster||'';vv.src=card.dataset.video;vm.classList.add('on');vm.setAttribute('aria-hidden','false');if(window.__lenis)window.__lenis.stop();const p=vv.play();if(p&&p.catch)p.catch(()=>{});vm.querySelector('.vm-close').focus({preventScroll:true})}
-  function closeVideo(){vm.classList.remove('on');vm.setAttribute('aria-hidden','true');vv.pause();setTimeout(()=>{if(!vm.classList.contains('on')){vv.removeAttribute('src');vv.load()}},500);if(window.__lenis)window.__lenis.start();if(lastCard)lastCard.focus({preventScroll:true})}
+  function openVideo(card){lastCard=card;vm.querySelector('.vm-box').classList.toggle('wide',card.hasAttribute('data-wide'));const hv2=document.querySelector('.hero-video');if(hv2)hv2.pause();vv.poster=card.dataset.poster||'';vv.src=card.dataset.video;vm.classList.add('on');vm.setAttribute('aria-hidden','false');if(window.__lenis)window.__lenis.stop();const p=vv.play();if(p&&p.catch)p.catch(()=>{});vm.querySelector('.vm-close').focus({preventScroll:true})}
+  function closeVideo(){vm.classList.remove('on');vm.setAttribute('aria-hidden','true');vv.pause();const hv2=document.querySelector('.hero-video');if(hv2&&!reduced){const p2=hv2.play();if(p2&&p2.catch)p2.catch(()=>{})}setTimeout(()=>{if(!vm.classList.contains('on')){vv.removeAttribute('src');vv.load()}},500);if(window.__lenis)window.__lenis.start();if(lastCard)lastCard.focus({preventScroll:true})}
   tr.addEventListener('click',e=>{const c=e.target.closest('.t[data-video]');if(c&&moved<8)openVideo(c)});
+  document.querySelectorAll('.hero-ctas [data-video]').forEach(b=>b.addEventListener('click',()=>openVideo(b)));
   tr.addEventListener('keydown',e=>{const c=e.target.closest('.t[data-video]');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openVideo(c)}});
   vm.addEventListener('click',e=>{if(e.target.closest('[data-close]'))closeVideo()});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&vm.classList.contains('on'))closeVideo()});
