@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#4C572F">
+<meta name="description" content="Sorrirá Odontologia: manifesto e apresentação da marca. Odontologia especializada.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://minedigital.com.br/sorrira/">
+<meta property="og:title" content="Sorrirá Odontologia · Manifesto da marca">
+<meta property="og:description" content="Uma odontologia que escuta, explica e acolhe. Conheça a nova marca.">
+<meta property="og:image" content="https://minedigital.com.br/sorrira/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/SIMBOLO-VERDE.png">
+<title>Sorrirá Odontologia | Manifesto da marca</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@300;400;500&display=block" rel="stylesheet">
+<style>
+@font-face{font-family:"Adjust Smile";src:url("fonts/adjust-smile.otf") format("opentype");font-display:block}
+:root{
+  --verde:#4C572F; --verde-esc:#2E3619; --dourado:#AA8741; --creme:#F2EBD9;
+  --grafite:#3A3A35; --fundo-video:#EDE6D4;
+  --kin:"Bebas Neue", Impact, "Arial Narrow", sans-serif;
+  --serif:"Adjust Smile", Georgia, serif; --sans:"Poppins", system-ui, sans-serif;
+  --glass:rgba(242,235,217,.10); --glass-b:rgba(242,235,217,.28);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--verde-esc);color:var(--creme);font-family:var(--sans)}
+body.locked{overflow:hidden}
+.serif{font-family:var(--serif);font-variant-ligatures:no-common-ligatures;font-feature-settings:"liga" 0,"dlig" 0}
+
+/* ===== ABERTURA ===== */
+#intro{position:relative;height:100vh;height:100svh;width:100%;overflow:hidden;background:var(--verde);transition:background .9s}
+#intro.vidbg{background:var(--fundo-video)}
+.tint{opacity:.85}
+
+/* cenas (corte seco, uma por vez) */
+.scene{position:absolute;inset:0;display:none;align-items:center;justify-content:center;overflow:hidden}
+.scene.on{display:flex}
+.bg-verde{background:radial-gradient(120% 90% at 30% 20%, #5C6838 0%, var(--verde) 45%, var(--verde-esc) 100%)}
+.bg-creme{background:radial-gradient(120% 90% at 70% 10%, #FBF7EC 0%, var(--creme) 55%, #E4DAC2 100%)}
+.bg-ouro{background:radial-gradient(120% 90% at 30% 20%, #C6A55E 0%, var(--dourado) 55%, #87672C 100%)}
+.photo{position:absolute;inset:0;background-size:cover;background-position:center;transform:scale(1.0);filter:grayscale(.35) contrast(1.05);will-change:transform}
+.scene.on .photo{animation:kb 4s cubic-bezier(.25,.6,.35,1) forwards}
+@keyframes kb{from{transform:scale(1.0)}to{transform:scale(1.14)}}
+.tint{position:absolute;inset:0;background:linear-gradient(180deg, rgba(46,54,25,.55), rgba(46,54,25,.78));mix-blend-mode:multiply}
+.tint2{position:absolute;inset:0;background:radial-gradient(80% 70% at 50% 55%, rgba(76,87,47,.15), rgba(30,36,16,.55))}
+.grain{position:absolute;inset:-50%;pointer-events:none;opacity:.10;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>");
+  animation:grain .5s steps(4) infinite}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-2%)}}
+
+/* tipografia cinética */
+.stack{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center;gap:.02em;padding:0 6vw;max-width:100%}
+/* janela com folga em cima para os acentos (Á, Ê, Ç) não cortarem nem aparecerem antes */
+.k{font-family:var(--kin);line-height:.86;letter-spacing:.01em;text-transform:uppercase;display:block;overflow:hidden;
+  padding:.26em .04em .06em;margin:-.2em 0 0}
+.k > span{display:inline-block;transform:translateY(135%);opacity:0;transition:transform .38s cubic-bezier(.2,.9,.25,1), opacity .12s}
+.k.on > span{transform:none;opacity:1}
+.k.punch.on > span{animation:punch .45s cubic-bezier(.2,.9,.25,1)}
+@keyframes punch{0%{transform:translateY(135%) scale(1.2);opacity:0}25%{opacity:1}60%{transform:translateY(0) scale(1.03)}100%{transform:none;opacity:1}}
+.xxl{font-size:clamp(96px,19vw,300px)}
+.xl{font-size:clamp(76px,13.5vw,220px)}
+.l{font-size:clamp(54px,8.5vw,140px)}
+.m{font-size:clamp(34px,4.8vw,78px)}
+.s{font-size:clamp(22px,2.6vw,40px);letter-spacing:.08em}
+.c-creme{color:var(--creme)} .c-verde{color:var(--verde)} .c-ouro{color:var(--dourado)} .c-esc{color:var(--verde-esc)}
+.k.dimmed > span{opacity:.32;transition:opacity .3s}
+.pill{position:relative;z-index:2;display:inline-block;font-family:var(--sans);font-size:clamp(11px,1vw,14px);letter-spacing:.3em;text-transform:uppercase;
+  color:var(--creme);padding:.85em 1.6em;border-radius:999px;background:var(--glass);border:1px solid var(--glass-b);
+  backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);margin-bottom:1.6em;
+  opacity:0;transform:translateY(10px);transition:opacity .35s, transform .35s}
+.pill.on{opacity:1;transform:none}
+.bg-creme .pill{color:var(--verde);background:rgba(76,87,47,.06);border-color:rgba(76,87,47,.25)}
+.rule{display:block;height:3px;width:0;background:var(--dourado);margin:.35em auto;transition:width .5s cubic-bezier(.2,.9,.25,1)}
+.rule.on{width:min(22vw,180px)}
+
+/* vídeos do símbolo */
+.vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease;background:var(--fundo-video);z-index:3}
+.vid.on{opacity:1}
+#v2{object-fit:contain}
+#v1{object-fit:contain;transform:scale(.82) translateY(-6%);
+  -webkit-mask-image:radial-gradient(ellipse 50% 48% at 50% 50%, #000 70%, transparent 100%);
+          mask-image:radial-gradient(ellipse 50% 48% at 50% 50%, #000 70%, transparent 100%)}
+#sub{position:absolute;left:0;right:0;bottom:0;z-index:4;text-align:center;padding:14vh 6vw 9vh;pointer-events:none;
+  background:linear-gradient(to bottom, rgba(237,230,212,0), rgba(237,230,212,.9) 60%);opacity:0;transition:opacity .6s}
+#sub.on{opacity:1}
+#sub .stack{padding:0}
+
+/* controles em vidro */
+#bar{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--dourado);z-index:6}
+.ctl{position:absolute;bottom:22px;display:flex;gap:10px;z-index:7;opacity:0;transition:opacity .6s}
+.ctl.show{opacity:1}
+#ctlL{left:24px} #ctlR{right:24px}
+.btn{font-family:var(--sans);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--creme);
+  background:rgba(46,54,25,.28);border:1px solid var(--glass-b);border-radius:999px;padding:10px 16px;cursor:pointer;
+  backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.15)}
+.btn:hover{border-color:var(--dourado)}
+
+/* tela inicial: card de vidro sobre verde */
+#start{position:absolute;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;cursor:pointer;
+  background:
+    radial-gradient(60% 50% at 75% 20%, rgba(170,135,65,.28), transparent 70%),
+    radial-gradient(70% 60% at 15% 85%, rgba(122,140,72,.45), transparent 70%),
+    radial-gradient(120% 100% at 50% 50%, #55613A 0%, var(--verde) 45%, #1F2610 100%);
+  transition:opacity .9s ease, visibility .9s}
+#start.gone{opacity:0;visibility:hidden}
+#start .card{position:relative;width:min(440px,86vw);padding:44px 36px 36px;border-radius:28px;text-align:center;
+  background:linear-gradient(160deg, rgba(242,235,217,.16), rgba(242,235,217,.05));
+  border:1px solid rgba(242,235,217,.30);backdrop-filter:blur(22px) saturate(1.3);-webkit-backdrop-filter:blur(22px) saturate(1.3);
+  box-shadow:0 40px 80px -30px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.22)}
+#start .card::after{content:"";position:absolute;left:0;right:0;top:58%;height:56px;opacity:.18;
+  background:repeating-linear-gradient(115deg, transparent 0 6px, rgba(242,235,217,.6) 6px 7px);
+  border-top:1px solid rgba(242,235,217,.25);border-bottom:1px solid rgba(242,235,217,.25)}
+#start .lbl{display:inline-block;font-size:11px;letter-spacing:.28em;text-transform:uppercase;padding:8px 16px;border-radius:999px;
+  background:rgba(242,235,217,.12);border:1px solid rgba(242,235,217,.25);color:var(--creme)}
+#start img{display:block;width:84px;margin:26px auto 14px}
+#start .t1{font-family:var(--kin);font-size:clamp(46px,7vw,64px);line-height:1.02;color:var(--creme);letter-spacing:.03em;margin-top:34px}
+#start .t1 b{display:block;margin-top:6px;color:var(--dourado);font-weight:400}
+#start .play{position:relative;z-index:1;width:68px;height:68px;margin:34px auto 14px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(242,235,217,.14);border:1px solid rgba(242,235,217,.4);transition:transform .35s}
+#start:hover .play{transform:scale(1.08)}
+#start .t2{position:relative;z-index:1;font-size:11px;letter-spacing:min(.28em,.9vw);white-space:nowrap;text-transform:uppercase;color:var(--creme);opacity:.85}
+#start .skip0{position:relative;z-index:1;margin-top:18px;font-size:12px;color:var(--creme);opacity:.6;text-decoration:underline;text-underline-offset:4px;background:none;border:0;cursor:pointer;font-family:var(--sans)}
+
+/* fim */
+#endcue{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:8;text-align:center;opacity:0;transition:opacity 1s;pointer-events:none}
+#endcue.show{opacity:1;pointer-events:auto}
+#endcue .btn{color:var(--verde);background:rgba(242,235,217,.5);border-color:rgba(76,87,47,.3)}
+#endcue{display:flex;flex-direction:column;align-items:center;gap:12px}
+#endcue span{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--verde);font-weight:500}
+#endcue .arrow{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:var(--creme);
+  background:var(--verde);border:1px solid rgba(170,135,65,.6);box-shadow:0 12px 30px -10px rgba(46,54,25,.6), inset 0 1px 0 rgba(255,255,255,.2);
+  animation:nudge 1.6s ease-in-out infinite}
+#endcue .arrow:hover{background:var(--dourado)}
+@keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(9px)}}
+#endcue #replay2{margin-top:4px;font-size:10px;opacity:.75}
+
+/* ===== PÁGINA (green glass) ===== */
+#page{position:relative;background:linear-gradient(180deg,#26301A 0%,#2E3619 30%,#323C1E 60%,#1E250F 100%);color:var(--creme);overflow:clip}
+.aurora{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:0;transition:opacity 1s}
+body:not(.locked) .aurora{opacity:1}
+.aurora i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55}
+.aurora .a1{width:55vw;height:55vw;left:-15vw;top:-10vw;background:#5E6E35}
+.aurora .a2{width:45vw;height:45vw;right:-12vw;top:30vh;background:rgba(170,135,65,.45)}
+.aurora .a3{width:50vw;height:40vw;left:20vw;bottom:-20vw;background:#3F4A22}
+.sec{position:relative;z-index:1}
+.wrap{max-width:1240px;margin:0 auto;padding:0 6vw}
+.center{text-align:center}
+.pin-wrap{height:100vh;height:100svh}
+.pin-inner{position:relative;height:100vh;height:100svh;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+.gpill{display:inline-block;font-size:11px;letter-spacing:.28em;text-transform:uppercase;padding:9px 18px;border-radius:999px;color:var(--creme);
+  background:rgba(242,235,217,.08);border:1px solid rgba(242,235,217,.24);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);margin-bottom:28px}
+.gcard{position:relative;border-radius:28px;padding:clamp(28px,4vw,56px);
+  background:linear-gradient(155deg, rgba(242,235,217,.15), rgba(242,235,217,.04) 60%, rgba(170,135,65,.06));
+  border:1px solid rgba(242,235,217,.22);backdrop-filter:blur(24px) saturate(1.25);-webkit-backdrop-filter:blur(24px) saturate(1.25);
+  box-shadow:0 40px 90px -40px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.18)}
+.serif b,.serif em{color:var(--dourado);font-weight:inherit;font-style:normal}
+h2.serif{font-size:clamp(34px,4.6vw,72px);line-height:1.05;font-weight:400}
+p{line-height:1.7;font-weight:300}
+
+/* 01 manifesto */
+.mani{max-width:1100px;padding:0 6vw;font-size:clamp(30px,4.1vw,66px);line-height:1.15}
+.mani .wd{opacity:.14;transition:opacity .2s}
+.mani .wd.lit{opacity:1}
+
+/* 02 cartões empilhados */
+.stack-sec{padding:12vh 0 4vh}
+.stack-cards{max-width:1000px;margin:0 auto;padding:0 6vw}
+.scard{position:sticky;top:14vh;min-height:62vh;margin-bottom:8vh;display:flex;flex-direction:column;justify-content:center;transform-origin:50% 0;
+  background:linear-gradient(155deg, rgba(88,101,55,.97), rgba(52,62,30,.97) 60%, rgba(64,62,32,.97));
+  box-shadow:0 -20px 60px -30px rgba(0,0,0,.55), 0 40px 90px -40px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.2)}
+.scard .gpill{align-self:flex-start}
+.scard h2{font-size:clamp(30px,3.6vw,56px);margin-bottom:24px}
+.scard p{max-width:640px;font-size:clamp(15px,1.15vw,18px);opacity:.85}
+.verb{font-size:clamp(80px,13vw,200px);line-height:.95;margin:6px 0 22px}
+.scard.split{flex-direction:row;align-items:center;gap:5vw}
+.scard .sym{width:clamp(140px,22vw,300px);flex:none;filter:drop-shadow(0 20px 40px rgba(0,0,0,.35))}
+
+/* 03 versões */
+.versions .vbg{position:absolute;inset:0;opacity:0}
+.vb1{background:var(--creme)} .vb2{background:var(--verde)} .vb3{background:#E9E6E0}
+.vhead{position:absolute;top:10vh;left:0;right:0;text-align:center;z-index:2;transition:color .4s}
+.vlogo{position:relative;width:min(640px,80vw);aspect-ratio:1350/558;z-index:2}
+.vlogo img{position:absolute;inset:0;width:100%;opacity:0}
+.vl3{filter:grayscale(1) brightness(.55) contrast(1.2)}
+.vcap{position:absolute;bottom:9vh;width:min(520px,86vw);padding:22px 28px;z-index:2;display:grid}
+.vc{grid-area:1/1;opacity:0;min-width:0}
+.vc b{display:block;font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:var(--dourado);margin-bottom:6px}
+.vc span{font-size:15px;line-height:1.5}
+.vc1 span,.vc3 span{color:#3A3A35}
+.vhead .gpill{color:inherit;border-color:currentColor;background:transparent}
+.versions .vcap{background:linear-gradient(155deg, rgba(255,255,255,.28), rgba(255,255,255,.08));border-color:rgba(76,87,47,.22)}
+.vdots{position:absolute;right:4vw;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:2}
+.vdots i{width:8px;height:8px;border-radius:50%;background:rgba(242,235,217,.3);border:1px solid rgba(76,87,47,.3)}
+.vdots i.on{background:var(--dourado)}
+
+/* 04 paleta horizontal */
+.palette .pin-inner{align-items:flex-start}
+.ptrack{display:flex;gap:3vw;padding:0 6vw;height:72vh;align-items:stretch;will-change:transform}
+.pintro{flex:0 0 min(480px,80vw);display:flex;flex-direction:column;justify-content:center}
+.pintro p{opacity:.8;margin-top:18px;max-width:420px}
+.swatch{flex:0 0 min(420px,78vw);border-radius:32px;background:var(--c);color:var(--t);padding:40px;display:flex;flex-direction:column;justify-content:flex-end;
+  box-shadow:0 40px 90px -40px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.2);border:1px solid rgba(242,235,217,.15)}
+.swatch .role{font-size:11px;letter-spacing:.28em;text-transform:uppercase;opacity:.75;margin-bottom:auto}
+.swatch h3{font-size:clamp(40px,4vw,64px);font-weight:400;line-height:1}
+.swatch code{font-family:var(--sans);font-size:15px;letter-spacing:.12em;margin:10px 0 16px;opacity:.85}
+.swatch p{font-size:15px;opacity:.85}
+
+/* 05 tipografia */
+.type{padding:18vh 0}
+.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:3vw}
+.tcard{overflow:hidden}
+.aa{font-size:clamp(120px,14vw,220px);line-height:1;color:var(--creme);margin-bottom:10px}
+.aa.pop,.abc.pop{font-family:var(--sans);font-weight:500}
+.tcard h3{font-size:20px;font-weight:500;margin-bottom:8px}
+.tcard h3 small{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--dourado);margin-left:10px;padding:5px 10px;border:1px solid rgba(170,135,65,.5);border-radius:999px;vertical-align:middle}
+.tcard p{opacity:.8}
+.abc{margin-top:22px;font-size:clamp(18px,1.6vw,24px);opacity:.55;line-height:1.4;word-break:break-all}
+.tnote{text-align:center;max-width:720px;margin:7vh auto 0;font-size:clamp(17px,1.4vw,21px);opacity:.85}
+
+/* 06 aplicação: zoom */
+.zimg{position:absolute;inset:0;clip-path:inset(22% 24% 22% 24% round 28px);will-change:clip-path}
+.zimg{background:#EFE9D7}
+.zimg img,.zimg video{width:100%;height:100%;object-fit:cover;transform:scale(1.08)}
+.ztext{position:absolute;z-index:2;left:5vw;bottom:7vh;max-width:min(560px,88vw);padding:30px 34px}
+.ztext h2.serif{font-size:clamp(30px,3.4vw,54px)}
+.ztext .gpill{margin-bottom:18px}
+
+/* galeria */
+.gallery{padding:16vh 0 10vh}
+.glead{font-size:clamp(26px,2.8vw,44px);line-height:1.25;max-width:900px;margin:0 auto 10vh;text-align:center}
+.gallery img,.gallery video{cursor:zoom-in}
+.sec.gallery{padding-bottom:3vh}
+.duo .gimg{aspect-ratio:4/3;height:auto}
+.duo .gimg img{width:100%;height:100%;object-fit:cover;display:block}
+.sec.why{padding-top:6vh}
+.ztext.gcard{background:linear-gradient(155deg, rgba(88,101,55,.94), rgba(52,62,30,.94));border-color:rgba(170,135,65,.35)}
+#lb{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:rgba(20,24,12,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);opacity:0;pointer-events:none;transition:opacity .35s}
+#lb.on{opacity:1;pointer-events:auto}
+.lbstage{max-width:92vw;max-height:88vh;display:grid;place-items:center}
+.lbstage img,.lbstage video{max-width:92vw;max-height:88vh;border-radius:16px;box-shadow:0 40px 100px -30px rgba(0,0,0,.7);transform:scale(.92);transition:transform .45s cubic-bezier(.2,.9,.25,1)}
+#lb.on .lbstage img,#lb.on .lbstage video{transform:none}
+#lb button{position:absolute;border:1px solid rgba(242,235,217,.3);background:rgba(242,235,217,.1);color:var(--creme);border-radius:50%;width:48px;height:48px;font-size:28px;line-height:1;cursor:pointer;display:grid;place-items:center}
+#lb button:hover{background:var(--dourado)}
+.lbx{top:20px;right:20px}
+.lbp{left:20px;top:50%;margin-top:-24px}
+.lbnx{right:20px;top:50%;margin-top:-24px}
+@media (max-width:760px){.lbp,.lbnx{top:auto;bottom:24px;margin:0}.lbp{left:calc(50% - 60px)}.lbnx{right:calc(50% - 60px)}}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:2vw;align-items:start}
+.col{display:flex;flex-direction:column;gap:2vw;will-change:transform}
+.gimg{border-radius:22px;overflow:hidden;border:1px solid rgba(242,235,217,.18);box-shadow:0 30px 70px -35px rgba(0,0,0,.7);background:#1E250F}
+.gimg img,.gimg video{display:block;width:100%;height:auto;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.gimg:hover img{transform:scale(1.04)}
+.wide{margin:8vw 0 2vw;border-radius:28px;overflow:hidden;border:1px solid rgba(242,235,217,.18)}
+.wide img{display:block;width:100%}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:2vw}
+
+/* 07 por que */
+.why{padding:16vh 0}
+.why h2{margin-bottom:7vh;max-width:800px}
+.wgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.6vw}
+.wcard{padding:34px 28px;min-height:300px;display:flex;flex-direction:column}
+.wcard .n{font-family:var(--kin);font-size:64px;line-height:1;color:var(--dourado);margin-bottom:auto}
+.wcard h3{font-size:30px;font-weight:400;margin:28px 0 10px}
+.wcard p{font-size:15px;opacity:.8}
+
+/* 08 fechamento */
+.close{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:14vh 0 0;overflow:hidden}
+.cbg{position:absolute;inset:0;overflow:hidden}
+.cbg img{width:100%;height:120%;object-fit:cover;opacity:.22;filter:grayscale(.3)}
+.cbg::after{content:"";position:absolute;inset:0;background:radial-gradient(70% 60% at 50% 45%, rgba(46,54,25,.55), #1E250F 90%)}
+.close .wrap{position:relative;z-index:1}
+.clogo{width:min(520px,78vw);margin-bottom:6vh}
+.close h2{max-width:900px;margin:0 auto 20px}
+.close p{opacity:.8;margin-bottom:5vh;font-size:clamp(16px,1.3vw,20px)}
+.close footer{position:absolute;bottom:22px;left:0;right:0;text-align:center;font-size:11px;letter-spacing:.24em;text-transform:uppercase;opacity:.45;z-index:1}
+
+/* entradas genéricas */
+.rv{opacity:0;transform:translateY(40px)}
+
+@media (max-width:767px){
+  .scard{top:10vh;min-height:70vh;padding:30px 24px}
+  .scard.split{flex-direction:column-reverse;align-items:flex-start;gap:20px}
+  .scard .sym{width:120px}
+  .vdots{display:none}
+  .palette .pin-wrap{height:auto}
+  .tgrid,.duo{grid-template-columns:1fr}
+  .cols{grid-template-columns:1fr 1fr}
+  .cols .col:nth-child(3){display:none}
+  .wgrid{grid-template-columns:1fr;gap:14px}
+  .wcard{min-height:0;padding:26px 24px}
+  .wcard .n{font-size:44px}
+  .wcard h3{font-size:24px;margin-top:18px}
+  .zimg{clip-path:inset(28% 12% 28% 12% round 22px)}
+  .zimg video{object-fit:contain}
+  /* celular: enquadra o rosto de cada foto do lyric */
+  .ph-sorriso{background-position:26% 30%}
+  .ph-escuta{background-position:64% 30%}
+  .ph-explica{background-position:42% 30%}
+  .ph-esconder{background-position:43% 40%}
+  .ph-acolhe{background-position:72% 30%}
+  .ph-bemestar{background-position:30% 30%}
+  .ph-voce{background-position:35% 30%}
+  .ztext h2 br{display:none}
+  .cols{display:block;columns:2;column-gap:12px}
+  .cols .col,.cols .col:nth-child(3){display:contents}
+  .cols .gimg{break-inside:avoid;margin:0 0 12px}
+  .close footer{letter-spacing:.12em;font-size:10px;padding:0 12px}
+}
+
+.notrans *{transition:none!important;animation:none!important}
+.notrans .photo{transform:scale(1.04)!important}
+
+@media (max-width:767px){
+  .xxl{font-size:clamp(84px,27vw,150px)}
+  .xl{font-size:clamp(66px,20vw,120px)}
+  .l{font-size:clamp(46px,13.5vw,84px)}
+  .m{font-size:clamp(30px,8.6vw,52px)}
+  .s{font-size:clamp(18px,5vw,26px)}
+  #v2{transform:scale(1.35)}
+  #v1{object-fit:contain;transform:scale(1.45) translateY(-8%);
+    -webkit-mask-image:radial-gradient(ellipse 46% 12.5% at 50% 50%, #000 50%, transparent 100%);
+            mask-image:radial-gradient(ellipse 46% 12.5% at 50% 50%, #000 50%, transparent 100%)}
+  #sub{padding:10vh 6vw 12vh}
+  .ctl{bottom:16px} #ctlL{left:16px} #ctlR{right:16px}
+  .btn{padding:9px 13px;font-size:10px}
+}
+</style>
+</head>
+<body class="locked">
+
+<section id="intro" aria-label="Abertura narrada">
+  <div id="scenes"></div>
+  <video id="v1" class="vid" src="video/simbolo-vidro.mp4" muted playsinline preload="auto"></video>
+  <video id="v2" class="vid" src="video/logo.mp4" muted playsinline preload="auto"></video>
+  <div id="sub"><div class="stack" id="subStack"></div></div>
+  <div class="grain" style="z-index:5"></div>
+  <div id="bar"></div>
+  <div id="ctlL" class="ctl"><button class="btn" id="mute">Som: ligado</button></div>
+  <div id="endcue">
+    <span>Role para baixo para continuar</span>
+    <button class="arrow" id="goDown" aria-label="Descer para a apresentação"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15M5 12l7 7 7-7"/></svg></button>
+    <button class="btn" id="replay2">Assistir de novo</button>
+  </div>
+
+  <div id="start" role="button" tabindex="0" aria-label="Iniciar abertura com som">
+    <div class="card">
+      <span class="lbl">Manifesto da marca</span>
+      <div class="t1">Sorrirá <b>Odontologia</b></div>
+      <div class="play"><svg width="18" height="20" viewBox="0 0 18 20"><path d="M2 1.5v17L16.5 10z" fill="#F2EBD9"/></svg></div>
+      <div class="t2">Toque para assistir com som</div>
+    </div>
+  </div>
+  <audio id="aud" src="audio-abertura.mp3" preload="auto"></audio>
+</section>
+
+<main id="page">
+  <div class="aurora" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i></div>
+
+  <!-- 01 MANIFESTO: palavras acendem com a rolagem -->
+  <section id="next" class="sec pin-wrap" data-pin>
+    <div class="pin-inner center">
+      <span class="gpill rv">O manifesto</span>
+      <p class="mani serif" data-words>Acreditamos que o sorriso é a forma mais simples de dizer quem a gente é. Uma odontologia que <em>escuta</em> antes de tratar, <em>explica</em> antes de decidir e <em>acolhe</em> antes de tudo. Técnica é obrigação. O que fica na memória é como a pessoa se sentiu.</p>
+    </div>
+  </section>
+
+  <!-- 02 PROPÓSITO, NOME, SÍMBOLO: cartões de vidro que empilham -->
+  <section class="sec stack-sec">
+    <div class="stack-cards">
+      <article class="gcard scard">
+        <span class="gpill">01 · Propósito</span>
+        <h2 class="serif">Transformar o cuidado com o sorriso em uma experiência de <b>confiança, saúde e bem-estar.</b></h2>
+        <p>Não é só sobre dentes. É sobre a pessoa que sai da cadeira mais segura de si, mais tranquila com a própria saúde e com vontade de voltar.</p>
+      </article>
+      <article class="gcard scard">
+        <span class="gpill">02 · O nome</span>
+        <div class="verb serif">Sorrir<b>á</b></div>
+        <p><strong>Sorrirá</strong> é o verbo sorrir no futuro. Um nome que olha para frente e afirma o resultado de cada atendimento: ele vai sorrir, ela vai sorrir, você vai sorrir. Curto, fácil de falar e com o próprio benefício dentro dele.</p>
+      </article>
+      <article class="gcard scard split">
+        <div>
+          <span class="gpill">03 · O símbolo</span>
+          <h2 class="serif">Um S abraçado por uma curva dourada: <b>o arco de quem sorri.</b></h2>
+          <p>A identidade nasce da união entre tipografia e símbolo. O S é a inicial do nome e também o desenho de um sorriso. O resultado é uma assinatura elegante, exclusiva e memorável.</p>
+        </div>
+        <img src="img/SIMBOLO-CREME.png" alt="Símbolo da Sorrirá" class="sym">
+      </article>
+    </div>
+  </section>
+
+  <!-- 03 VERSÕES: trava e troca de fundo -->
+  <section class="sec pin-wrap versions" data-versions>
+    <div class="pin-inner">
+      <div class="vbg vb1"></div><div class="vbg vb2"></div><div class="vbg vb3"></div>
+      <div class="vhead"><span class="gpill">Versões da marca</span><h2 class="serif">Uma marca, três formas de aparecer.</h2></div>
+      <div class="vlogo"><img class="vl1" src="img/LOGO-VERDE.png" alt="Logo versão principal"><img class="vl2" src="img/LOGO-BEGE.png" alt="Logo versão negativa"><img class="vl3" src="img/LOGO-VERDE.png" alt="Logo versão monocromática"></div>
+      <div class="vcap gcard">
+        <div class="vc vc1"><b>Principal</b><span>Verde e dourado sobre fundo claro. A versão de vitrine.</span></div>
+        <div class="vc vc2"><b>Negativa</b><span>Creme sobre o verde, para fundos escuros e peças de impacto.</span></div>
+        <div class="vc vc3"><b>Monocromática</b><span>Em grafite, para impressos e aplicações de uma cor só.</span></div>
+      </div>
+      <div class="vdots"><i></i><i></i><i></i></div>
+    </div>
+  </section>
+
+  <!-- 04 PALETA: rolagem horizontal -->
+  <section class="sec palette" data-palette>
+    <div class="pin-inner">
+      <div class="ptrack">
+        <div class="pintro">
+          <span class="gpill">Paleta de cores</span>
+          <h2 class="serif">Cores que tiram a odontologia do branco hospitalar.</h2>
+          <p>Saúde, bem-estar, confiança, sofisticação e acolhimento, traduzidos em quatro tons.</p>
+        </div>
+        <div class="swatch" style="--c:#4C572F;--t:#F2EBD9"><span class="role">Principal</span><h3 class="serif">Verde oliva</h3><code>#4C572F</code><p>Natureza, saúde e equilíbrio. Um verde maduro que foge do clichê clínico e transmite calma.</p></div>
+        <div class="swatch" style="--c:#AA8741;--t:#F2EBD9"><span class="role">Destaque</span><h3 class="serif">Dourado</h3><code>#AA8741</code><p>O detalhe de excelência. Aparece pouco e, por isso, sempre chama atenção.</p></div>
+        <div class="swatch" style="--c:#F2EBD9;--t:#4C572F"><span class="role">Fundo</span><h3 class="serif">Creme</h3><code>#F2EBD9</code><p>O tom do acolhimento. Respiro e limpeza, um branco que não é frio.</p></div>
+        <div class="swatch" style="--c:#4A4A4A;--t:#F2EBD9"><span class="role">Contraste</span><h3 class="serif">Grafite</h3><code>#4A4A4A</code><p>Seriedade e leitura. Dá firmeza à informação.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 TIPOGRAFIA -->
+  <section class="sec type">
+    <div class="wrap">
+      <span class="gpill rv">Tipografia</span>
+      <div class="tgrid">
+        <div class="gcard tcard rv">
+          <div class="aa serif" data-par="-12">Aa</div>
+          <h3>Adjust Smile <small>Principal</small></h3>
+          <p>Serifada e elegante. A voz dos títulos e da assinatura: transmite sofisticação e confiança.</p>
+          <div class="abc serif">ABCDEFGHIJKLM<br>abcdefghijklm áéçãõ</div>
+        </div>
+        <div class="gcard tcard rv">
+          <div class="aa pop" data-par="-6">Aa</div>
+          <h3>Poppins <small>Secundária</small></h3>
+          <p>Leve, moderna e de alta legibilidade. A voz do dia a dia: textos, sinalização e redes sociais.</p>
+          <div class="abc pop">ABCDEFGHIJKLM<br>abcdefghijklm 0123456789</div>
+        </div>
+      </div>
+      <p class="tnote rv">Uma fala com elegância, a outra fala com clareza. Juntas, dão à marca um tom premium e próximo ao mesmo tempo.</p>
+    </div>
+  </section>
+
+  <!-- 06 APLICAÇÃO: fachada abre em tela cheia -->
+  <section class="sec pin-wrap reveal-sec" data-zoom>
+    <div class="pin-inner">
+      <div class="zimg"><video id="zvid" src="video/logo.mp4" muted playsinline preload="auto"></video></div>
+      <div class="ztext gcard"><span class="gpill">Aplicação da marca</span><h2 class="serif">Uma marca se prova <br>no mundo real.</h2></div>
+    </div>
+  </section>
+
+  <!-- galeria com colunas em velocidades diferentes -->
+  <section class="sec gallery">
+    <div class="wrap">
+      <p class="glead rv serif">Da fachada à recepção, do jaleco ao cartão, da sacola à caneca. O paciente reconhece a clínica antes mesmo de ler o nome.</p>
+      <div class="cols">
+        <div class="col" data-speed="-8">
+          <figure class="gimg"><img src="img/mock/placa.jpg" alt="Placa"></figure>
+          <figure class="gimg"><video src="video/simbolo-vidro.mp4" muted loop playsinline autoplay></video></figure>
+          <figure class="gimg"><img src="img/mock/cartoes.jpg" alt="Cartões de visita"></figure>
+          <figure class="gimg"><img src="img/mock/caneca.jpg" alt="Caneca"></figure>
+        </div>
+        <div class="col" data-speed="10">
+          <figure class="gimg"><img src="img/mock/uniforme.jpg" alt="Uniforme"></figure>
+          <figure class="gimg"><img src="img/mock/papelaria.jpg" alt="Papelaria"></figure>
+          <figure class="gimg"><img src="img/mock/identidade-luxo.jpg" alt="Identidade aplicada"></figure>
+        </div>
+        <div class="col" data-speed="-4">
+          <figure class="gimg"><img src="img/mock/sacola.jpg" alt="Sacola"></figure>
+          <figure class="gimg"><img src="img/mock/folder.jpg" alt="Folder"></figure>
+          <figure class="gimg"><video src="video/logo.mp4" muted loop playsinline autoplay></video></figure>
+          <figure class="gimg"><img src="img/mock/s-vidro.jpg" alt="Símbolo em vidro"></figure>
+        </div>
+      </div>
+      <div class="wide rv"><img src="img/mock/bem-estar.jpg" alt="Campanha Sorrirá em ponto de ônibus"></div>
+      <div class="duo">
+        <figure class="gimg"><img src="img/mock/identidade-verde-dourado.jpg" alt="Recepção com papelaria"></figure>
+        <figure class="gimg"><img src="img/mock/identidade-oliva.jpg" alt="Conjunto de peças"></figure>
+      </div>
+    </div>
+  </section>
+
+  <div id="lb" aria-hidden="true">
+    <button class="lbx" id="lbClose" aria-label="Fechar">&times;</button>
+    <button class="lbn lbp" id="lbPrev" aria-label="Anterior">&#8249;</button>
+    <div class="lbstage" id="lbStage"></div>
+    <button class="lbn lbnx" id="lbNext" aria-label="Próxima">&#8250;</button>
+  </div>
+
+  <!-- 07 POR QUE ESTA MARCA -->
+  <section class="sec why">
+    <div class="wrap">
+      <span class="gpill rv">Por que esta marca</span>
+      <h2 class="serif rv">Quatro motivos para ela durar.</h2>
+      <div class="wgrid">
+        <div class="gcard wcard"><span class="n">01</span><h3 class="serif">É diferente</h3><p>Sai do azul e do branco que dominam a odontologia e ocupa um espaço próprio.</p></div>
+        <div class="gcard wcard"><span class="n">02</span><h3 class="serif">É coerente</h3><p>Nome, símbolo, cores e tipografia contam a mesma história.</p></div>
+        <div class="gcard wcard"><span class="n">03</span><h3 class="serif">É versátil</h3><p>Funciona do bordado de 3 cm à fachada iluminada.</p></div>
+        <div class="gcard wcard"><span class="n">04</span><h3 class="serif">É duradoura</h3><p>Elegante sem seguir modismo, pronta para crescer junto com a clínica.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 FECHAMENTO -->
+  <section class="sec close">
+    <div class="cbg"><img src="img/mock/identidade-luxo.jpg" alt="" data-par="14"></div>
+    <div class="wrap center">
+      <img class="clogo rv" src="img/LOGO-BEGE.png" alt="Sorrirá odontologia especializada">
+      <h2 class="serif rv">Uma marca sólida, moderna e preparada <b>para o futuro.</b></h2>
+      <p class="rv">Porque todo bom cuidado termina do mesmo jeito: com alguém sorrindo.</p>
+      <button class="btn rv" id="toTop">Assistir o manifesto de novo</button>
+    </div>
+    <footer>Apresentação de marca · Agência Mine Digital</footer>
+  </section>
+</main>
+
+<script>
+(function(){
+const D = 2.0; // atraso da narração dentro do áudio mixado
+/* Cenas: t = segundo da narração em que a cena corta.
+   bg: verde | creme | ouro | foto:arquivo
+   w: [segundo, texto, classes]  (classes: tamanho xxl/xl/l/m/s, cor, punch, pill, rule, dimAt:segundo) */
+const SC = [
+ {t:0.0,  bg:'verde', w:[[0.25,'Sorrirá','xxl c-creme punch']]},
+ {t:1.25, bg:'creme', w:[[1.29,'Antes de ser','s c-verde'],[2.0,'um nome','l c-verde'],[2.77,'é uma','s c-verde'],[3.05,'promessa','xl c-ouro punch']]},
+ {t:4.05, bg:'foto:sorriso', w:[[4.93,'Sorriso','xxl c-creme punch'],[5.77,'a forma mais simples','s c-creme'],[6.85,'de dizer quem','m c-creme'],[7.57,'a gente é','m c-ouro']]},
+ {t:8.45, bg:'foto:esconder', w:[[8.61,'Ninguém deveria','s c-creme'],[9.29,'Esconder','l c-creme dim2'],[9.5,'Esconder','l c-creme dim2'],[9.71,'Esconder','l c-ouro'],[10.4,'o sorriso','s c-creme']]},
+ {t:11.05,bg:'verde', w:[[11.09,'Nem adiar','s c-creme'],[11.74,'o cuidado','l c-creme'],[12.17,'por medo','xl c-ouro punch']]},
+ {t:13.0, bg:'creme', w:[[13.05,'Acreditamos em uma','s c-verde'],[14.13,'odontologia','xl c-verde punch'],[14.81,'que','s c-verde']]},
+ {t:15.0, bg:'foto:escuta', w:[[15.05,'Escuta','xxl c-creme punch'],[15.69,'antes de tratar','m c-creme']]},
+ {t:17.0, bg:'foto:explica', w:[[17.05,'Explica','xxl c-creme punch'],[17.77,'antes de decidir','m c-creme']]},
+ {t:19.1, bg:'foto:acolhe', w:[[19.17,'Acolhe','xxl c-ouro punch'],[20.09,'antes de tudo','m c-creme']]},
+ {t:21.2, bg:'verde', w:[[21.45,'Técnica','xl c-creme punch'],[22.25,'é obrigação','m c-ouro']]},
+ {t:23.3, bg:'creme', w:[[23.37,'O que fica','m c-verde'],[24.49,'é como a pessoa','s c-verde'],[25.13,'se sentiu','xl c-ouro punch']]},
+ {t:26.05,bg:'verde', w:[[26.09,'Nosso propósito','pill'],[27.49,'Transformar','xl c-creme punch'],[27.98,'o cuidado com o sorriso','s c-creme'],[29.37,'em uma experiência de','s c-creme']]},
+ {t:30.15,bg:'foto:bemestar', w:[[30.21,'Confiança','l c-creme'],[31.09,'Saúde','l c-creme'],[31.77,'Bem-estar','l c-ouro punch']]},
+ {t:32.73,bg:'creme', w:[[32.77,'Sorrirá','xxl c-verde punch'],[33.85,'o verbo sorrir','s c-verde'],[34.97,'no futuro','l c-ouro']]},
+ {t:35.73,bg:'verde', w:[[35.77,'Ele vai sorrir','l c-creme dim1'],[37.13,'Ela vai sorrir','l c-creme']]},
+ {t:38.6, bg:'foto:voce', w:[[38.68,'Você','xxl c-creme punch'],[39.5,'vai sorrir','l c-ouro']]}
+];
+const SUBS = [[40.57,'Daí nasce o símbolo'],[41.97,'Um S'],[42.77,'abraçado por uma curva dourada'],[44.77,'O arco de quem sorri']];
+const V1_START = 41.57;   // tempo mestre (áudio) em que o vídeo 1 começa
+const V2_START = 45.57;   // vídeo 2: o nome se escreve quando o locutor diz "Sorrirá"
+const V2_SHOW  = 46.8;
+const END = 56.5;
+const IMG = n => 'img/lyric/' + n + '.jpg';
+
+const host = document.getElementById('scenes'), subStack = document.getElementById('subStack');
+const aud = document.getElementById('aud'), v1 = document.getElementById('v1'), v2 = document.getElementById('v2');
+const bar = document.getElementById('bar'), sub = document.getElementById('sub'), intro = document.getElementById('intro');
+
+// pré-carrega fotos
+SC.forEach(s=>{ if(s.bg.startsWith('foto:')){ const i = new Image(); i.src = IMG(s.bg.slice(5)); }});
+
+function mkWord(parent, [t, txt, cls]){
+  let el;
+  if(cls === 'pill'){ el = document.createElement('span'); el.className = 'pill'; el.textContent = txt; }
+  else { el = document.createElement('span'); el.className = 'k ' + cls; const i = document.createElement('span'); i.textContent = txt; el.appendChild(i); }
+  parent.appendChild(el);
+  return {el, t};
+}
+const scenes = SC.map((s,idx)=>{
+  const el = document.createElement('div'); el.className = 'scene';
+  if(s.bg.startsWith('foto:')){
+    el.innerHTML = '<div class="photo ph-' + s.bg.slice(5) + '" style="background-image:url(' + IMG(s.bg.slice(5)) + ')"></div><div class="tint"></div><div class="tint2"></div>';
+  } else el.classList.add('bg-' + s.bg);
+  const st = document.createElement('div'); st.className = 'stack'; el.appendChild(st);
+  const words = s.w.map(w=>mkWord(st, w));
+  host.appendChild(el);
+  return {el, t:s.t, words, end: idx < SC.length-1 ? SC[idx+1].t : 40.55};
+});
+const subs = SUBS.map(([t,txt],i)=>{ const w = mkWord(subStack, [t, txt, (i===1?'l':'m') + ' c-verde']); w.end = i<SUBS.length-1 ? SUBS[i+1][0] : 46.4; return w; });
+
+let curScene = -1;
+function render(T){
+  const n = T - D;
+  // cena atual (corte seco)
+  let idx = -1;
+  scenes.forEach((s,i)=>{ if(n >= s.t - 0.02 && n < s.end) idx = i; });
+  if(idx !== curScene){
+    scenes.forEach((s,i)=>s.el.classList.toggle('on', i===idx));
+    curScene = idx;
+  }
+  if(idx >= 0){
+    const s = scenes[idx];
+    s.words.forEach(w=>w.el.classList.toggle('on', n >= w.t - 0.06));
+    // linhas "dim": esmaecem quando a próxima entra
+    s.words.forEach((w,i)=>{ if(w.el.classList.contains('dim1')||w.el.classList.contains('dim2')){ const nx = s.words[i+1]; w.el.classList.toggle('dimmed', nx && n >= nx.t); }});
+  }
+  // legenda do símbolo: uma frase por vez
+  sub.classList.toggle('on', n >= 40.5 && n < 46.45);
+  subs.forEach(w=>{ const on = n >= w.t - 0.06 && n < w.end; w.el.classList.toggle('on', on); w.el.style.display = (n >= w.t - 0.06 && n < w.end + 0.01) ? '' : 'none'; });
+  // vídeos
+  const vidPhase = n >= 40.5;
+  v1.classList.toggle('on', vidPhase && T < V2_SHOW + 0.5);
+  v2.classList.toggle('on', T >= V2_SHOW);
+  intro.classList.toggle('vidbg', vidPhase);
+  sync(v1, T - V1_START, n >= 40.3 && T < V2_SHOW + 1.2);
+  sync(v2, T - V2_START, T >= V2_START - 0.2);
+  bar.style.width = Math.min(100, T/END*100) + '%';
+}
+function sync(v, t, live){
+  if(!live){ if(!v.paused) v.pause(); return; }
+  if(t < 0) t = 0;
+  if(v.duration && t >= v.duration - 0.05){ if(!v.paused) v.pause(); if(v.currentTime < v.duration - 0.3) v.currentTime = v.duration - 0.05; return; }
+  if(Math.abs(v.currentTime - t) > 0.18) v.currentTime = t;
+  if(v.paused && !aud.paused) v.play().catch(()=>{});
+}
+
+let raf, finished = false;
+function loop(){
+  const T = aud.currentTime;
+  render(T);
+  if(T >= END && !finished) finish();
+  if(T < END - 1 && finished && !aud.paused){ finished = false; document.getElementById('endcue').classList.remove('show'); document.querySelectorAll('.ctl').forEach(c=>c.classList.add('show')); }
+  raf = requestAnimationFrame(loop);
+}
+function begin(){
+  document.getElementById('start').classList.add('gone');
+  document.querySelectorAll('.ctl').forEach(c=>c.classList.add('show'));
+  finished = false; document.getElementById('endcue').classList.remove('show');
+  aud.currentTime = 0; aud.play().catch(()=>{});
+  cancelAnimationFrame(raf); loop();
+}
+function finish(){
+  finished = true;
+  document.body.classList.remove('locked');
+  document.querySelectorAll('.ctl').forEach(c=>c.classList.remove('show'));
+  document.getElementById('endcue').classList.add('show');
+  window.dispatchEvent(new Event('introdone'));
+}
+function skip(){
+  aud.pause(); cancelAnimationFrame(raf);
+  document.getElementById('start').classList.add('gone');
+  render(END); v2.currentTime = (v2.duration || 10) - 0.1;
+  finish();
+  window.dispatchEvent(new Event('introskip'));
+}
+const st = document.getElementById('start');
+st.addEventListener('click', begin);
+st.addEventListener('keydown', e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); begin(); }});
+const replay = ()=>{ window.dispatchEvent(new Event('introreplay')); window.scrollTo({top:0}); document.body.classList.add('locked'); begin(); };
+document.getElementById('replay2').addEventListener('click', replay);
+document.getElementById('toTop').addEventListener('click', replay);
+const mute = document.getElementById('mute');
+mute.addEventListener('click', ()=>{ aud.muted = !aud.muted; mute.textContent = 'Som: ' + (aud.muted ? 'desligado' : 'ligado'); });
+aud.addEventListener('ended', ()=>{ if(!finished) finish(); });
+
+// inspeção: ?still=20 congela nesse segundo; ?t=20 começa a tocar dali
+const q = new URLSearchParams(location.search);
+if(q.has('t')) st.addEventListener('click', ()=>{ aud.currentTime = parseFloat(q.get('t')); });
+if(q.has('still')){
+  const T = parseFloat(q.get('still'));
+  document.documentElement.classList.add('notrans');
+  st.classList.add('gone'); document.querySelectorAll('.ctl').forEach(c=>c.classList.add('show'));
+  const seek = (v,t)=>{ if(t>=0){ const go=()=>{v.currentTime=Math.min(t,v.duration-0.05)}; v.readyState>=1 ? go() : v.addEventListener('loadedmetadata',go,{once:true}); } };
+  render(T); seek(v1, T-V1_START); seek(v2, T-V2_START);
+} else render(0);
+})();
+</script>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script>
+(function(){
+if(!window.gsap) return;
+gsap.registerPlugin(ScrollTrigger);
+const mobile = matchMedia('(max-width:767px)').matches;
+
+/* rolagem suave */
+let lenis = null;
+if(window.Lenis){
+  lenis = new Lenis({lerp:0.085, wheelMultiplier:0.9, smoothWheel:true});
+  lenis.on('scroll', ScrollTrigger.update);
+  gsap.ticker.add(t=>lenis.raf(t*1000));
+  gsap.ticker.lagSmoothing(0);
+  if(document.body.classList.contains('locked')) lenis.stop();
+  window.__lenis = lenis;
+}
+addEventListener('introdone', ()=>{
+  lenis && lenis.start(); ScrollTrigger.refresh();
+  // leve rolada automática para mostrar que a página continua
+  setTimeout(()=>{
+    if(scrollY > 20) return;
+    const y = Math.round(innerHeight * 0.18);
+    lenis ? lenis.scrollTo(y,{duration:1.8, easing:t=>1-Math.pow(1-t,3)}) : scrollTo({top:y,behavior:'smooth'});
+  }, 1400);
+});
+document.getElementById('goDown').addEventListener('click', ()=>{ lenis ? lenis.scrollTo('#next',{duration:1.6}) : document.getElementById('next').scrollIntoView({behavior:'smooth'}); });
+addEventListener('introskip', ()=>{ lenis && lenis.start(); const go=()=> lenis ? lenis.scrollTo('#next',{duration:1.6}) : document.getElementById('next').scrollIntoView({behavior:'smooth'}); setTimeout(go,80); });
+addEventListener('introreplay', ()=>{ lenis && (lenis.scrollTo(0,{immediate:true}), lenis.stop()); });
+
+/* entradas simples */
+gsap.utils.toArray('.rv').forEach(el=>{
+  gsap.to(el,{opacity:1,y:0,duration:1.1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%',toggleActions:'play none none reverse'}});
+});
+
+/* 01 manifesto: palavras acendem com a rolagem, seção travada */
+const mani = document.querySelector('[data-words]');
+mani.innerHTML = mani.innerHTML.replace(/(<em>.*?<\/em>|[^\s<]+)/g, m => '<span class="wd">'+m+'</span>');
+const words = mani.querySelectorAll('.wd');
+ScrollTrigger.create({trigger:'#next', start:'top top', end:'+=160%', pin:true, scrub:true,
+  onUpdate:s=>{ const k = Math.floor(s.progress*1.15*words.length); words.forEach((w,i)=>w.classList.toggle('lit', i<k)); }});
+
+/* 02 cartões: o de trás encolhe e escurece quando o próximo chega */
+const cards = gsap.utils.toArray('.scard');
+cards.forEach((c,i)=>{
+  gsap.from(c,{y:120,opacity:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:c,start:'top 95%',toggleActions:'play none none reverse'}});
+  // empilha: cada cartão para um pouco mais abaixo, e o de trás só recua de leve (não some)
+  c.style.top = ((mobile ? 10 : 12) + i * 2.4) + 'vh';
+  c.style.zIndex = 1 + i;
+  if(i<cards.length-1){
+    gsap.to(c,{scale:.95,ease:'none',scrollTrigger:{trigger:cards[i+1],start:'top 95%',end:'top 25%',scrub:true}});
+  }
+});
+
+/* 03 versões: trava e troca fundo, logo e legenda */
+const vt = gsap.timeline({scrollTrigger:{trigger:'[data-versions]',start:'top top',end:'+=240%',pin:true,scrub:0.6,
+  onUpdate:s=>{ const k = Math.min(2,Math.floor(s.progress*3)); document.querySelectorAll('.vdots i').forEach((d,i)=>d.classList.toggle('on',i===k)); }}});
+vt.set('.vb1,.vl1,.vc1',{opacity:1}).set('.vhead',{color:'#4C572F'})
+  .from('.vlogo',{scale:.8,opacity:0,duration:.5})
+  .to({}, {duration:.6})
+  .to('.vb2',{opacity:1,duration:.4},'v2').to('.vl1,.vc1',{opacity:0,duration:.3},'v2').to('.vl2,.vc2',{opacity:1,duration:.4},'v2').to('.vhead',{color:'#F2EBD9',duration:.3},'v2')
+  .to({}, {duration:.6})
+  .to('.vb3',{opacity:1,duration:.4},'v3').to('.vb2',{opacity:0,duration:.4},'v3').to('.vl2,.vc2',{opacity:0,duration:.3},'v3').to('.vl3,.vc3',{opacity:1,duration:.4},'v3').to('.vhead',{color:'#4A4A4A',duration:.3},'v3')
+  .to({}, {duration:.6});
+
+/* 04 paleta: horizontal no computador, cartões entrando no celular */
+const track = document.querySelector('.ptrack');
+if(!mobile){
+  const dist = ()=> track.scrollWidth - innerWidth;
+  gsap.to(track,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:'[data-palette]',start:'top top',end:()=>'+='+dist(),pin:true,scrub:0.8,invalidateOnRefresh:true}});
+  gsap.utils.toArray('.swatch').forEach((s,i)=> gsap.from(s,{rotate:4,y:60,ease:'none',scrollTrigger:{trigger:'[data-palette]',start:'top top',end:'+=100%',scrub:true}}));
+} else {
+  track.style.flexDirection='column'; track.style.height='auto'; track.style.padding='14vh 6vw';
+  document.querySelector('.palette .pin-inner').style.height='auto';
+  gsap.utils.toArray('.swatch').forEach(s=>{ s.style.minHeight='56vh'; gsap.from(s,{y:80,opacity:0,rotate:3,duration:1,ease:'power3.out',scrollTrigger:{trigger:s,start:'top 90%',toggleActions:'play none none reverse'}}); });
+}
+
+/* 05/08 parallax leve */
+gsap.utils.toArray('[data-par]').forEach(el=>{
+  gsap.to(el,{yPercent:+el.dataset.par,ease:'none',scrollTrigger:{trigger:el.closest('.sec'),start:'top bottom',end:'bottom top',scrub:true}});
+});
+
+/* 06 fachada abre para tela cheia */
+// vídeo da logo (flat) no fundo da aplicação: toca do início sempre que a seção entra
+(()=>{
+  const zv=document.getElementById('zvid');
+  ScrollTrigger.create({trigger:'[data-zoom]',start:'top 60%',end:'bottom top',
+    onEnter:()=>{ zv.currentTime=0; zv.play().catch(()=>{}); },
+    onEnterBack:()=>{ zv.play().catch(()=>{}); },
+    onLeaveBack:()=>{ zv.pause(); zv.currentTime=0; }});
+})();
+
+// lightbox da galeria
+(()=>{
+  const lb=document.getElementById('lb'), stage=document.getElementById('lbStage');
+  const items=[...document.querySelectorAll('.gallery img, .gallery video')].filter(el=>el.offsetParent!==null || !mobile);
+  let cur=0;
+  const show=i=>{
+    const vis=items.filter(el=>el.offsetParent!==null);
+    cur=(i+vis.length)%vis.length; const src=vis[cur];
+    stage.innerHTML='';
+    const el = src.tagName==='VIDEO' ? Object.assign(document.createElement('video'),{src:src.getAttribute('src'),muted:true,loop:true,autoplay:true,playsInline:true}) : Object.assign(document.createElement('img'),{src:src.getAttribute('src'),alt:src.alt||''});
+    stage.appendChild(el);
+    if(el.tagName==='VIDEO') el.play().catch(()=>{});
+  };
+  const open=src=>{ const vis=items.filter(el=>el.offsetParent!==null); show(vis.indexOf(src)); stage.querySelectorAll('img,video').forEach(e=>e.style.transform=''); lb.classList.add('on'); lb.setAttribute('aria-hidden','false'); lenis && lenis.stop(); };
+  const close=()=>{ lb.classList.remove('on'); lb.setAttribute('aria-hidden','true'); lenis && lenis.start(); setTimeout(()=>{ if(!lb.classList.contains('on')) stage.innerHTML=''; },400); };
+  items.forEach(el=>el.addEventListener('click',()=>open(el)));
+  document.getElementById('lbClose').addEventListener('click',close);
+  document.getElementById('lbPrev').addEventListener('click',e=>{e.stopPropagation();show(cur-1);});
+  document.getElementById('lbNext').addEventListener('click',e=>{e.stopPropagation();show(cur+1);});
+  lb.addEventListener('click',e=>{ if(e.target===lb||e.target===stage) close(); });
+  addEventListener('keydown',e=>{ if(!lb.classList.contains('on')) return; if(e.key==='Escape') close(); if(e.key==='ArrowRight') show(cur+1); if(e.key==='ArrowLeft') show(cur-1); });
+  let sx=null; lb.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
+  lb.addEventListener('touchend',e=>{ if(sx===null) return; const dx=e.changedTouches[0].clientX-sx; if(Math.abs(dx)>50) show(cur+(dx<0?1:-1)); sx=null; });
+})();
+
+// abre do centro: anima números puros (evita interpolação quebrada do clip-path)
+const zEl = document.querySelector('.zimg');
+const z0 = mobile ? {y:28,x:12,r:22} : {y:22,x:24,r:28};
+const zp = {p:0};
+const zSet = ()=>{ const k=1-zp.p; zEl.style.clipPath = `inset(${z0.y*k}% ${z0.x*k}% ${z0.y*k}% ${z0.x*k}% round ${z0.r*k}px)`; };
+zSet();
+gsap.timeline({scrollTrigger:{trigger:'[data-zoom]',start:'top top',end:'+=170%',pin:true,scrub:0.6}})
+  .to(zp,{p:1,ease:'power2.inOut',duration:1,onUpdate:zSet})
+  .to('.zimg video',{scale:1,ease:'power2.inOut',duration:1},0)
+  .from('.ztext',{y:60,opacity:0,duration:.5},.45)
+  .to({}, {duration:.4});
+
+/* galeria: colunas em velocidades diferentes */
+gsap.utils.toArray('.col').forEach(c=>{
+  gsap.fromTo(c,{yPercent:-(+c.dataset.speed)},{yPercent:+c.dataset.speed,ease:'none',scrollTrigger:{trigger:'.cols',start:'top bottom',end:'bottom top',scrub:true}});
+});
+gsap.utils.toArray('.gimg').forEach(g=>{
+  gsap.from(g,{clipPath:'inset(18% 0% 0% 0% round 22px)',opacity:0,duration:1.1,ease:'power3.out',scrollTrigger:{trigger:g,start:'top 92%',toggleActions:'play none none reverse'}});
+});
+
+/* 07 motivos entram alternando os lados */
+gsap.utils.toArray('.wcard').forEach((c,i)=>{
+  gsap.from(c,{x:(i%2?80:-80),y:60,opacity:0,rotate:(i%2?3:-3),duration:1,ease:'power3.out',delay:(i%4)*.08,
+    scrollTrigger:{trigger:'.wgrid',start:'top 85%',toggleActions:'play none none reverse'}});
+});
+
+addEventListener('load', ()=>ScrollTrigger.refresh());
+})();
+</script>
+</body>
+</html>
