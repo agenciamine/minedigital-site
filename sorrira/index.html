@@ -202,6 +202,7 @@ p{line-height:1.7;font-weight:300}
 
 /* 04 paleta horizontal */
 .palette .pin-inner{align-items:flex-start}
+.palette .gpill{align-self:flex-start;width:max-content}
 .ptrack{display:flex;gap:3vw;padding:0 6vw;height:72vh;align-items:stretch;will-change:transform}
 .pintro{flex:0 0 min(480px,80vw);display:flex;flex-direction:column;justify-content:center}
 .pintro p{opacity:.8;margin-top:18px;max-width:420px}
@@ -677,7 +678,15 @@ const mobile = matchMedia('(max-width:767px)').matches;
 
 /* rolagem suave */
 let lenis = null;
-if(window.Lenis){
+const touch = matchMedia('(hover:none) and (pointer:coarse)').matches;
+// celular: a barra do navegador some/aparece na 1a rolagem e mudava a altura da tela,
+// o que recalculava as seções travadas no meio do gesto. Ignora esse redimensionamento.
+ScrollTrigger.config({ignoreMobileResize:true});
+// no celular nada trava a tela: as animações acompanham a rolagem normal do dedo
+// (travar seções no celular dava pulos na 1a rolagem, com a barra do navegador mudando a altura)
+const pinOk = !touch;
+// no toque usa a rolagem nativa do aparelho (a rolagem suave fica só para mouse)
+if(window.Lenis && !touch){
   lenis = new Lenis({lerp:0.085, wheelMultiplier:0.9, smoothWheel:true});
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add(t=>lenis.raf(t*1000));
@@ -688,8 +697,12 @@ if(window.Lenis){
 addEventListener('introdone', ()=>{
   lenis && lenis.start(); ScrollTrigger.refresh();
   // leve rolada automática para mostrar que a página continua
+  // se a pessoa já tocou ou rolou, não mexe na rolagem dela
+  let userMoved = false;
+  const mark = ()=>{ userMoved = true; };
+  ['touchstart','wheel','keydown'].forEach(e=>addEventListener(e, mark, {once:true, passive:true}));
   setTimeout(()=>{
-    if(scrollY > 20) return;
+    if(userMoved || scrollY > 20) return;
     const y = Math.round(innerHeight * 0.18);
     lenis ? lenis.scrollTo(y,{duration:1.8, easing:t=>1-Math.pow(1-t,3)}) : scrollTo({top:y,behavior:'smooth'});
   }, 1400);
@@ -707,8 +720,10 @@ gsap.utils.toArray('.rv').forEach(el=>{
 const mani = document.querySelector('[data-words]');
 mani.innerHTML = mani.innerHTML.replace(/(<em>.*?<\/em>|[^\s<]+)/g, m => '<span class="wd">'+m+'</span>');
 const words = mani.querySelectorAll('.wd');
-ScrollTrigger.create({trigger:'#next', start:'top top', end:'+=160%', pin:true, scrub:true,
-  onUpdate:s=>{ const k = Math.floor(s.progress*1.15*words.length); words.forEach((w,i)=>w.classList.toggle('lit', i<k)); }});
+ScrollTrigger.create(Object.assign(pinOk
+  ? {trigger:'#next', start:'top top', end:'+=160%', pin:true, scrub:true, anticipatePin:1}
+  : {trigger:mani, start:'top 82%', end:'bottom 45%', scrub:true},
+  {onUpdate:s=>{ const k = Math.floor(s.progress*1.15*words.length); words.forEach((w,i)=>w.classList.toggle('lit', i<k)); }}));
 
 /* 02 cartões: o de trás encolhe e escurece quando o próximo chega */
 const cards = gsap.utils.toArray('.scard');
@@ -723,15 +738,19 @@ cards.forEach((c,i)=>{
 });
 
 /* 03 versões: trava e troca fundo, logo e legenda */
-const vt = gsap.timeline({scrollTrigger:{trigger:'[data-versions]',start:'top top',end:'+=240%',pin:true,scrub:0.6,
-  onUpdate:s=>{ const k = Math.min(2,Math.floor(s.progress*3)); document.querySelectorAll('.vdots i').forEach((d,i)=>d.classList.toggle('on',i===k)); }}});
+const vt = pinOk
+  ? gsap.timeline({scrollTrigger:{trigger:'[data-versions]',start:'top top',end:'+=240%',pin:true,scrub:0.6,
+      onUpdate:s=>{ const k = Math.min(2,Math.floor(s.progress*3)); document.querySelectorAll('.vdots i').forEach((d,i)=>d.classList.toggle('on',i===k)); }}})
+  : gsap.timeline({paused:true, repeat:-1, repeatDelay:.4, defaults:{ease:'power2.inOut'}});
+if(!pinOk) ScrollTrigger.create({trigger:'[data-versions]', start:'top 70%', end:'bottom 30%',
+  onToggle:s=> s.isActive ? vt.play() : vt.pause()});
 vt.set('.vb1,.vl1,.vc1',{opacity:1}).set('.vhead',{color:'#4C572F'})
   .from('.vlogo',{scale:.8,opacity:0,duration:.5})
-  .to({}, {duration:.6})
+  .to({}, {duration: pinOk ? .6 : 2})
   .to('.vb2',{opacity:1,duration:.4},'v2').to('.vl1,.vc1',{opacity:0,duration:.3},'v2').to('.vl2,.vc2',{opacity:1,duration:.4},'v2').to('.vhead',{color:'#F2EBD9',duration:.3},'v2')
-  .to({}, {duration:.6})
+  .to({}, {duration: pinOk ? .6 : 2})
   .to('.vb3',{opacity:1,duration:.4},'v3').to('.vb2',{opacity:0,duration:.4},'v3').to('.vl2,.vc2',{opacity:0,duration:.3},'v3').to('.vl3,.vc3',{opacity:1,duration:.4},'v3').to('.vhead',{color:'#4A4A4A',duration:.3},'v3')
-  .to({}, {duration:.6});
+  .to({}, {duration: pinOk ? .6 : 2});
 
 /* 04 paleta: horizontal no computador, cartões entrando no celular */
 const track = document.querySelector('.ptrack');
@@ -791,7 +810,9 @@ const z0 = mobile ? {y:28,x:12,r:22} : {y:22,x:24,r:28};
 const zp = {p:0};
 const zSet = ()=>{ const k=1-zp.p; zEl.style.clipPath = `inset(${z0.y*k}% ${z0.x*k}% ${z0.y*k}% ${z0.x*k}% round ${z0.r*k}px)`; };
 zSet();
-gsap.timeline({scrollTrigger:{trigger:'[data-zoom]',start:'top top',end:'+=170%',pin:true,scrub:0.6}})
+gsap.timeline({scrollTrigger: pinOk
+    ? {trigger:'[data-zoom]',start:'top top',end:'+=170%',pin:true,scrub:0.6}
+    : {trigger:'[data-zoom]',start:'top 80%',end:'top -25%',scrub:0.5}})
   .to(zp,{p:1,ease:'power2.inOut',duration:1,onUpdate:zSet})
   .to('.zimg video',{scale:1,ease:'power2.inOut',duration:1},0)
   .from('.ztext',{y:60,opacity:0,duration:.5},.45)
@@ -812,6 +833,7 @@ gsap.utils.toArray('.wcard').forEach((c,i)=>{
 });
 
 addEventListener('load', ()=>ScrollTrigger.refresh());
+document.fonts && document.fonts.ready.then(()=>ScrollTrigger.refresh());
 })();
 </script>
 </body>
