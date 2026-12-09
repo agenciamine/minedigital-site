@@ -195,7 +195,9 @@ p{line-height:1.7;font-weight:300}
 .vc span{font-size:15px;line-height:1.5}
 .vc1 span,.vc3 span{color:#3A3A35}
 .vhead .gpill{color:inherit;border-color:currentColor;background:transparent}
-.versions .vcap{background:linear-gradient(155deg, rgba(255,255,255,.28), rgba(255,255,255,.08));border-color:rgba(76,87,47,.22)}
+.versions .vcap{background:rgba(255,255,255,.55);border-color:rgba(76,87,47,.22)}
+.vc2 b,.vc2 strong{color:#D9B565}
+.vc2 span{color:#F2EBD9}
 .vdots{position:absolute;right:4vw;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:2}
 .vdots i{width:8px;height:8px;border-radius:50%;background:rgba(242,235,217,.3);border:1px solid rgba(76,87,47,.3)}
 .vdots i.on{background:var(--dourado)}
@@ -744,12 +746,12 @@ const vt = pinOk
   : gsap.timeline({paused:true, repeat:-1, repeatDelay:.4, defaults:{ease:'power2.inOut'}});
 if(!pinOk) ScrollTrigger.create({trigger:'[data-versions]', start:'top 70%', end:'bottom 30%',
   onToggle:s=> s.isActive ? vt.play() : vt.pause()});
-vt.set('.vb1,.vl1,.vc1',{opacity:1}).set('.vhead',{color:'#4C572F'})
+vt.set('.vb1,.vl1,.vc1',{opacity:1}).set('.vhead',{color:'#4C572F'}).set('.versions .vcap',{backgroundColor:'rgba(255,255,255,.55)'})
   .from('.vlogo',{scale:.8,opacity:0,duration:.5})
   .to({}, {duration: pinOk ? .6 : 2})
-  .to('.vb2',{opacity:1,duration:.4},'v2').to('.vl1,.vc1',{opacity:0,duration:.3},'v2').to('.vl2,.vc2',{opacity:1,duration:.4},'v2').to('.vhead',{color:'#F2EBD9',duration:.3},'v2')
+  .to('.vb2',{opacity:1,duration:.4},'v2').to('.vl1,.vc1',{opacity:0,duration:.3},'v2').to('.vl2,.vc2',{opacity:1,duration:.4},'v2').to('.vhead',{color:'#F2EBD9',duration:.3},'v2').to('.versions .vcap',{backgroundColor:'rgba(30,36,18,.62)',borderColor:'rgba(242,235,217,.25)',duration:.4},'v2')
   .to({}, {duration: pinOk ? .6 : 2})
-  .to('.vb3',{opacity:1,duration:.4},'v3').to('.vb2',{opacity:0,duration:.4},'v3').to('.vl2,.vc2',{opacity:0,duration:.3},'v3').to('.vl3,.vc3',{opacity:1,duration:.4},'v3').to('.vhead',{color:'#4A4A4A',duration:.3},'v3')
+  .to('.vb3',{opacity:1,duration:.4},'v3').to('.vb2',{opacity:0,duration:.4},'v3').to('.vl2,.vc2',{opacity:0,duration:.3},'v3').to('.vl3,.vc3',{opacity:1,duration:.4},'v3').to('.vhead',{color:'#4A4A4A',duration:.3},'v3').to('.versions .vcap',{backgroundColor:'rgba(255,255,255,.55)',borderColor:'rgba(76,87,47,.22)',duration:.4},'v3')
   .to({}, {duration: pinOk ? .6 : 2});
 
 /* 04 paleta: horizontal no computador, cartões entrando no celular */
