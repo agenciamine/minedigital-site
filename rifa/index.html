@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rifa Solidária | Juntos pelo pai da Ivânia</title>
-<meta name="description" content="Rifa beneficente em prol do pai da Ivânia, para auxiliar nas despesas hospitalares e nos cuidados durante a internação. Escolha seu prêmio e seus números. Sorteio 10/01 às 10h, ao vivo no Instagram.">
+<meta name="description" content="Rifa beneficente em prol do pai da Ivânia, para auxiliar nas despesas hospitalares e nos cuidados durante a internação. Escolha seus números e participe. São 100 números.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:url" content="https://minedigital.com.br/rifa/">
 <meta property="og:title" content="Rifa Solidária | Juntos pelo pai da Ivânia">
-<meta property="og:description" content="Escolha seu prêmio e seus números. Sorteio 10/01 às 10h, ao vivo no Instagram.">
+<meta property="og:description" content="Bioestimulador de Colágeno + CO₂ com Kate Vieira. 100 números, R$ 50 cada. Escolha os seus!">
 <meta property="og:image" content="https://minedigital.com.br/rifa/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -291,22 +291,27 @@ var CFG = {
   pixMostrar: '(44) 99883-0676',
   pixNome: 'IVANIA DO NASCIMENTO SANTANA',
   whatsComprovante: '5544998709467',
-  sorteioTexto: '10/01 às 10h',
-  instagramLive: '__unhasperfeitas',
-  fimVendas: '2027-01-10T10:00:00-03:00'
+  instagramLive: '__unhasperfeitas'
 };
+var SORTEIO_CUMBUCA = {quando:'10/01 às 10h', como:'Sorteio por cumbuca', frase:'O sorteio será dia 10/01 às 10h, por cumbuca, ao vivo no Instagram @__unhasperfeitas.'};
+var SORTEIO_APP = {quando:'Ao vender os 100 números', como:'Sorteio por aplicativo', frase:'O sorteio será feito por aplicativo, assim que os 100 números forem vendidos.'};
 var RIFAS = [
-  { id:'kate', valor:40, img:'/rifa/img/kate.jpg', tag:'Estética facial',
+  { id:'kate2', valor:50, img:'/rifa/img/kate2.jpg', tag:'Estética facial', aba:'Kate · Bioestimulador + CO₂', sorteio:SORTEIO_APP,
+    titulo:'Bioestimulador de Colágeno + CO₂',
+    itens:['1 sessão de Bioestimulador de Colágeno','1 sessão de CO₂'],
+    obs:'O agendamento será feito conforme a disponibilidade da profissional.',
+    pros:[{nome:'Kate Vieira', desc:'Especialista em harmonização facial, com mais de 17 anos de carreira.', ig:'clinica_kate_vieira'}] },
+  { id:'kate', valor:40, img:'/rifa/img/kate.jpg', tag:'Estética facial', aba:'Kate · Botox', sorteio:SORTEIO_CUMBUCA,
     titulo:'Sessão de Botox e Preenchimento',
     itens:['1 sessão de Botox e Preenchimento'],
     obs:'O agendamento será feito conforme a disponibilidade da profissional.',
     pros:[{nome:'Kate Vieira', desc:'Especialista em harmonização facial, com mais de 17 anos de carreira.', ig:'clinica_kate_vieira'}] },
-  { id:'flavia', valor:20, img:'/rifa/img/flavia.jpg', tag:'Autocuidado completo',
+  { id:'flavia', valor:20, img:'/rifa/img/flavia.jpg', tag:'Autocuidado completo', sorteio:SORTEIO_CUMBUCA,
     titulo:'Papada, Pé e Mão + Tábua de Frios',
     itens:['2 sessões de Redução de Papada com a Flávia','1 Pé e Mão com a Ivânia','1 Tábua de Frios para curtir seu momento'],
     pros:[{nome:'Flávia Diniz', desc:'Esteticista e modelo, com grande experiência em fitness e saúde.', ig:'flavia_diniiz'},
           {nome:'Ivânia Nascimento', desc:'Manicure com mais de 15 anos de experiência.', ig:'__unhasperfeitas'}] },
-  { id:'matilde', valor:20, img:'/rifa/img/matilde.jpg', tag:'Cabelo',
+  { id:'matilde', valor:20, img:'/rifa/img/matilde.jpg', tag:'Cabelo', sorteio:SORTEIO_CUMBUCA,
     titulo:'Tratamento Capilar + Creme O Boticário',
     itens:['1 Tratamento Selante ou Progressiva','1 Creme O Boticário'],
     pros:[{nome:'Matilde Rabelo', desc:'Cabeleireira especialista em beleza feminina, com mais de 20 anos de experiência.', ig:'centromatilderabelo'}] }
@@ -333,32 +338,34 @@ function call(fn){
 
 /* Mock local (somente preview fora do Google) */
 var MOCK = (function(){
-  var K = 'rifa_ivania_mock_v3', db = null;
+  var K = 'rifa_ivania_mock_v4', db = null;
   try { db = JSON.parse(localStorage.getItem(K)); } catch(e){}
   function save(){ try { localStorage.setItem(K, JSON.stringify(db)); } catch(e){} }
   function id(){ return 'P' + Date.now().toString(36) + Math.random().toString(36).slice(2,6); }
   function agora(){ var d=new Date(); return ('0'+d.getDate()).slice(-2)+'/'+('0'+(d.getMonth()+1)).slice(-2)+' '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2); }
   if (!db){
-    db = { travados:{kate:{},flavia:{},matilde:{}}, pedidos:[] };
-    var demo = [['kate',7,'Ana Paula Souza','44991112233'],['kate',13,'Juliana Lima','44992223344'],['kate',21,'Carla Mendes','44993334455'],
+    db = { travados:{kate:{},flavia:{},matilde:{},kate2:{}}, pedidos:[] };
+    for (var q=1;q<=100;q++) db.travados.kate[q]={nome:'Pessoa Teste '+q,whatsapp:'44990000000',pedidoId:'T'+q,em:'20/12 10:00'};
+    var demo = [
       ['flavia',1,'Marina Rocha','44994445566'],['flavia',2,'Marina Rocha','44994445566'],['flavia',50,'Patrícia Alves','44995556677'],
       ['matilde',10,'Fernanda Dias','44996667788'],['matilde',33,'Luciana Prado','44997778899']];
     demo.forEach(function(d){ var p={id:id(),data:'25/11 14:10',rifa:d[0],numero:d[1],nome:d[2],whatsapp:d[3],status:'Confirmado'}; db.pedidos.push(p); db.travados[d[0]][d[1]]={nome:d[2],whatsapp:d[3],pedidoId:p.id,em:'25/11 15:02'}; });
-    [['kate',5,'Bruna Costa','44981112233'],['kate',18,'Rafaela Nunes','44982223344'],['kate',42,'Bruna Costa','44981112233'],['flavia',8,'Simone Reis','44983334455'],['matilde',77,'Tatiane Melo','44984445566']]
+    [['flavia',8,'Simone Reis','44983334455'],['matilde',77,'Tatiane Melo','44984445566']]
       .forEach(function(d){ db.pedidos.push({id:id(),data:'26/11 09:3'+Math.floor(Math.random()*9),rifa:d[0],numero:d[1],nome:d[2],whatsapp:d[3],status:'Pendente'}); });
     save();
   }
   function auth(s){ if (s !== 'teste') throw new Error('Senha incorreta. (No preview a senha é: teste)'); }
-  function dados(){ var r={}; ['kate','flavia','matilde'].forEach(function(k){ r[k]={travados:db.travados[k]}; }); return {rifas:r, pedidos:db.pedidos}; }
+  function dados(){ var r={}; Object.keys(db.travados).forEach(function(k){ r[k]={travados:db.travados[k]}; }); return {rifas:r, pedidos:db.pedidos}; }
   return {
     getPublico: function(){ var r={}; Object.keys(db.travados).forEach(function(k){
         var t=db.travados[k], res={};
         db.pedidos.forEach(function(p){ if(p.rifa===k && p.status==='Pendente' && !t[p.numero]) res[p.numero]=1; });
-        r[k]={vendidos:Object.keys(t).map(Number), reservados:Object.keys(res).map(Number)}; });
-      return {abertas:new Date()<new Date(CFG.fimVendas), ativas:['kate'], rifas:r}; },
+        r[k]={vendidos:Object.keys(t).map(Number), reservados:Object.keys(res).map(Number)}; r[k].esgotada=r[k].encerrada=r[k].vendidos.length>=QTD; });
+      return {abertas:true, ativas:['kate2','kate'], rifas:r}; },
     reservar: function(d){
-      if (d.rifa!=='kate') throw new Error('Esta rifa ainda não está à venda. Em breve!');
+      if (['kate2','kate'].indexOf(d.rifa)<0) throw new Error('Esta rifa não está à venda.');
       var t = db.travados[d.rifa];
+      if (Object.keys(t).length>=QTD) throw new Error('Rifa esgotada! Todos os números já foram vendidos.');
       var occ = d.numeros.filter(function(n){ return t[n] || db.pedidos.some(function(p){ return p.rifa===d.rifa && p.numero===n && p.status==='Pendente'; }); });
       if (occ.length) throw new Error('Estes números acabaram de ser reservados por outra pessoa: '+occ.join(', ')+'. Escolha outros.');
       d.numeros.forEach(function(n){ db.pedidos.push({id:id(),data:agora(),rifa:d.rifa,numero:n,nome:d.nome,whatsapp:d.whatsapp.replace(/\D/g,''),status:'Pendente'}); });
@@ -415,24 +422,28 @@ function telaInicio(manterScroll){
   var e = PUB.estado;
   /* No site público aparecem só as rifas à venda; as outras ficam ocultas até serem liberadas. */
   var visiveis = e.carregando ? [] : RIFAS.filter(function(r){ return !e.ativas || e.ativas.indexOf(r.id)>=0; });
+  /* Esgotou (100 pagos) ou passou do prazo: fecha sozinha e vai para o fim da lista. */
+  function fechada(r){ var s=e.rifas[r.id]||{}; return (s.vendidos||[]).length>=QTD || !!s.encerrada; }
+  visiveis = visiveis.filter(function(r){ return !fechada(r); }).concat(visiveis.filter(fechada));
+  var principal = visiveis[0] || rifaById('kate2');
+  var temAberta = e.carregando || visiveis.some(function(r){ return !fechada(r); });
   var cards = visiveis.map(function(r){
     var st = e.rifas[r.id]||{}, vend = (st.vendidos||[]).length, resv = (st.reservados||[]).length;
     var pct = Math.round(vend/QTD*100);
-    var ativa = e.carregando || !e.ativas || e.ativas.indexOf(r.id)>=0;
-    var botao = e.carregando ? '<button class="btn btn-soon btn-block" disabled>Carregando…</button>'
-      : !ativa ? '<button class="btn btn-soon btn-block" disabled>Em breve</button>'
-      : e.abertas ? '<button class="btn btn-pri btn-block" data-rifa="'+r.id+'">Escolher meus números</button>'
-      : '<button class="btn btn-pri btn-block" disabled>Vendas encerradas</button>';
-    return '<article class="card'+(ativa?'':' soon')+'">'+
+    var fim = fechada(r), esgotou = vend>=QTD, livres = Math.max(0, QTD-vend-resv);
+    var botao = fim ? '<button class="btn btn-soon btn-block" disabled>'+(esgotou?'Esgotada: vendas encerradas':'Vendas encerradas')+'</button>'
+      : !livres ? '<button class="btn btn-soon btn-block" disabled>Todos os números reservados</button>'
+      : '<button class="btn btn-pri btn-block" data-rifa="'+r.id+'">Escolher meus números</button>';
+    return '<article class="card'+(fim?' soon':'')+'">'+
       '<div class="ph"><img src="'+r.img+'" alt="'+esc(r.titulo)+'" loading="lazy"><div class="price">'+brl(r.valor)+' <span>por número</span></div>'+
-        (e.carregando?'':ativa?'<div class="live-badge"><span></span>À venda agora</div>':'<div class="soon-badge">Em breve</div>')+'</div>'+
+        (fim?'<div class="soon-badge">'+(esgotou?'Esgotada':'Encerrada')+'</div>':'<div class="live-badge"><span></span>À venda agora</div>')+'</div>'+
       '<div class="bd">'+
         '<div class="tag">'+esc(r.tag)+'</div>'+
         '<h3>'+esc(r.titulo)+'</h3>'+
         itensHtml(r)+
         '<div class="pros">'+r.pros.map(function(p){return '<div class="pro"><b>'+esc(p.nome)+'</b> '+igLink(p.ig)+'<br>'+esc(p.desc)+'</div>';}).join('')+'</div>'+
-        (e.carregando ? '<div class="mt-auto"><div class="bar-lbl"><span>Consultando números…</span></div><div class="bar"><i style="width:0"></i></div></div>' : ativa ? '<div class="mt-auto"><div class="bar-lbl"><span><b>'+vend+'</b> de '+QTD+' vendidos</span><span>'+(QTD-vend-resv)+' disponíveis</span></div><div class="bar"><i style="width:'+pct+'%"></i></div></div>'
-               : '<div class="mt-auto soon-txt">Esta rifa abre assim que a anterior for concluída. Fique de olho!</div>')+
+        '<div class="mt-auto"><div class="bar-lbl"><span><b>'+vend+'</b> de '+QTD+' vendidos</span><span>'+livres+' disponíveis</span></div><div class="bar"><i style="width:'+pct+'%"></i></div></div>'+
+        '<div class="soon-txt">'+(esgotou?'<b>Todos os números foram vendidos. Obrigada!</b><br>':'')+esc(r.sorteio.frase)+'</div>'+
         botao+
       '</div></article>';
   }).join('');
@@ -440,6 +451,7 @@ function telaInicio(manterScroll){
   var ic = {
     cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/><circle cx="12" cy="15" r="1.4" fill="currentColor"/></svg>',
     ig:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor"/></svg>',
+    fone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>',
     bowl:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h18a9 9 0 0 1-18 0Z"/><path d="M7.5 8.5 9 5M12 8V4M16.5 8.5 15 5"/><path d="M8 21h8"/></svg>',
     heart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7.5-4.4-7.5-10.1A4.4 4.4 0 0 1 12 7.4a4.4 4.4 0 0 1 7.5 2.5C19.5 15.6 12 20 12 20Z"/></svg>'
   };
@@ -463,15 +475,15 @@ function telaInicio(manterScroll){
       '</div></div>'+
     '</header>'+
     '<section class="infobar"><div class="wrap infobar-in">'+
-      '<div class="inf"><i>'+ic.cal+'</i><div><small>Sorteio</small><b>'+esc(CFG.sorteioTexto)+'</b></div></div>'+
-      '<div class="inf"><i>'+ic.ig+'</i><div><small>Ao vivo no Instagram</small><b>'+igLink(CFG.instagramLive)+'</b></div></div>'+
-      '<div class="inf"><i>'+ic.bowl+'</i><div><small>Como</small><b>Sorteio por cumbuca</b></div></div>'+
+      '<div class="inf"><i>'+ic.cal+'</i><div><small>Sorteio</small><b>'+esc(principal.sorteio.quando)+'</b></div></div>'+
+      '<div class="inf"><i>'+ic.ig+'</i><div><small>Acompanhe no Instagram</small><b>'+igLink(CFG.instagramLive)+'</b></div></div>'+
+      '<div class="inf"><i>'+(principal.sorteio===SORTEIO_APP?ic.fone:ic.bowl)+'</i><div><small>Como</small><b>'+esc(principal.sorteio.como)+'</b></div></div>'+
       '<div class="inf"><i>'+ic.heart+'</i><div><small>Destino</small><b>100% para os cuidados</b></div></div>'+
     '</div></section>'+
     '<main class="wrap" id="rifas">'+
       '<div class="eyebrow">Os prêmios</div>'+
-      '<h2 class="section-title">Escolha sua rifa</h2>'+
-      '<p class="section-sub">São 100 números e você pode escolher quantos quiser.</p>'+
+      '<h2 class="section-title">'+(temAberta?'Escolha sua rifa':'Rifas encerradas')+'</h2>'+
+      '<p class="section-sub">'+(temAberta?'São 100 números e você pode escolher quantos quiser.':'Todos os números foram vendidos. Muito obrigada pelo carinho!')+'</p>'+
       (e.carregando ? '<div class="loading"><div class="spin"></div>Carregando o prêmio…</div>'
         : '<div class="grid-cards'+(visiveis.length===1?' single':'')+'">'+cards+'</div>')+
     '</main>'+
@@ -592,7 +604,7 @@ function telaSucesso(res, nome){
       '<a class="btn btn-ok btn-block" target="_blank" rel="noopener" href="'+waLink(CFG.whatsComprovante, msg)+'">'+
       '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>'+
       'Enviar comprovante no WhatsApp</a></div></div>'+
-    '<div class="note">Seus números já estão reservados no seu nome e ficam garantidos assim que a Ivânia conferir o pagamento. O sorteio será dia '+esc(CFG.sorteioTexto)+', ao vivo no Instagram @'+esc(CFG.instagramLive)+'.</div>'+
+    '<div class="note">Seus números já estão reservados no seu nome e ficam garantidos assim que a Ivânia conferir o pagamento. '+esc(r.sorteio.frase)+'</div>'+
     '<button class="btn btn-ghost btn-block" id="fim" style="margin-top:14px">Voltar às rifas</button>'
   );
   o.querySelector('#copiar').onclick = function(){ copiar(CFG.pixChave); };
@@ -600,7 +612,7 @@ function telaSucesso(res, nome){
 }
 
 /* ======================= ADMIN ======================= */
-var ADM = { senha:null, dados:null, rifa:'kate', num:null, filtro:'' };
+var ADM = { senha:null, dados:null, rifa:'kate2', num:null, filtro:'' };
 function lerSenha(){ try { return sessionStorage.getItem('rifa_adm'); } catch(e){ return null; } }
 function gravarSenha(s){ try { if(s) sessionStorage.setItem('rifa_adm', s); else sessionStorage.removeItem('rifa_adm'); } catch(e){} }
 
@@ -644,12 +656,12 @@ function renderAdmin(){
     '<div class="topbar no-print"><div class="wrap" style="justify-content:space-between"><b class="serif" style="font-size:19px">Painel da rifa</b>'+
       '<div class="adm-actions"><button class="sbtn undo" id="aref">Atualizar</button><button class="sbtn undo" id="asair">Sair</button></div></div></div>'+
     '<div class="wrap no-print">'+
-      '<div class="tabs">'+RIFAS.map(function(r){ return '<button class="tab'+(r.id===ADM.rifa?' on':'')+'" data-tab="'+r.id+'">'+esc(r.pros.map(function(p){return p.nome.split(' ')[0];}).join(' & '))+' · '+brl(r.valor)+'</button>'; }).join('')+'</div>'+
+      '<div class="tabs">'+RIFAS.map(function(r){ return '<button class="tab'+(r.id===ADM.rifa?' on':'')+'" data-tab="'+r.id+'">'+esc(r.aba || r.pros.map(function(p){return p.nome.split(' ')[0];}).join(' & '))+' · '+brl(r.valor)+'</button>'; }).join('')+'</div>'+
       '<div class="kpis">'+
         '<div class="kpi"><small>Pagos (desativados)</small><b>'+nTrav+' / '+QTD+'</b></div>'+
         '<div class="kpi"><small>Arrecadado nesta rifa</small><b>'+brl(nTrav*R.valor)+'</b></div>'+
         '<div class="kpi"><small>Pedidos aguardando</small><b>'+pend.length+'</b></div>'+
-        '<div class="kpi"><small>Total das 3 rifas</small><b>'+brl(totalGeral)+'</b></div>'+
+        '<div class="kpi"><small>Total de todas as rifas</small><b>'+brl(totalGeral)+'</b></div>'+
       '</div>'+
       '<div class="adm-cols">'+
         '<div>'+
