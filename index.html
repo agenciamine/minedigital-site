@@ -4,18 +4,29 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <!-- Detecção de idioma: visitante com navegador em espanhol cai na versão /es/.
-       Só acontece na 1ª visita — se a pessoa escolher no botão PT|ES, a escolha
+  <!-- Detecção de idioma: visitante com navegador em espanhol cai na versão /es/;
+       quem tem inglês e não tem português nem espanhol cai na /en/.
+       Só acontece na 1ª visita — se a pessoa escolher no botão PT|EN|ES, a escolha
        dela passa a valer sempre. -->
   <script>
     (function () {
       try {
         var escolha = localStorage.getItem("mine_lang");
-        if (escolha) { if (escolha === "es") location.replace("es/index.html"); return; }
+        if (escolha) {
+          if (escolha === "es" || escolha === "en") location.replace(escolha + "/index.html");
+          return;
+        }
         var idiomas = navigator.languages || [navigator.language || ""];
+        var temPt = false, temEn = false;
         for (var i = 0; i < idiomas.length; i++) {
           if (/^es/i.test(idiomas[i])) { location.replace("es/index.html"); return; }
+          if (/^pt/i.test(idiomas[i])) temPt = true;
+          if (/^en/i.test(idiomas[i])) temEn = true;
         }
+        // Robôs de busca navegam em inglês: sem esta exceção, o Google seria
+        // mandado para /en/ e a home em português perderia a indexação.
+        var ehRobo = /bot|crawl|spider|slurp|google|lighthouse/i.test(navigator.userAgent || "");
+        if (temEn && !temPt && !ehRobo) location.replace("en/index.html");
       } catch (e) {}
     })();
   </script>
@@ -35,6 +46,7 @@
 
   <!-- Versões por idioma (SEO) -->
   <link rel="alternate" hreflang="pt-BR" href="https://www.minedigital.com.br/" />
+  <link rel="alternate" hreflang="en" href="https://www.minedigital.com.br/en/" />
   <link rel="alternate" hreflang="es-PY" href="https://www.minedigital.com.br/es/" />
   <link rel="alternate" hreflang="x-default" href="https://www.minedigital.com.br/" />
 
@@ -70,6 +82,8 @@
         <!-- Seletor de idioma -->
         <div class="lang" role="group" aria-label="Idioma / Idioma">
           <span class="lang__opt is-active" aria-current="true">PT</span>
+          <span class="lang__sep" aria-hidden="true">|</span>
+          <a class="lang__opt" href="en/index.html" hreflang="en" lang="en">EN</a>
           <span class="lang__sep" aria-hidden="true">|</span>
           <a class="lang__opt" href="es/index.html" hreflang="es-PY" lang="es">ES</a>
         </div>

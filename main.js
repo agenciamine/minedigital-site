@@ -78,8 +78,8 @@
      o idioma que a pessoa escolheu manualmente.                        */
   document.querySelectorAll(".lang a.lang__opt").forEach(function (link) {
     link.addEventListener("click", function () {
-      var ehEspanhol = (link.getAttribute("lang") || "").toLowerCase().indexOf("es") === 0;
-      try { localStorage.setItem("mine_lang", ehEspanhol ? "es" : "pt"); } catch (e) {}
+      var idioma = (link.getAttribute("lang") || "pt").slice(0, 2).toLowerCase(); // "pt", "en" ou "es"
+      try { localStorage.setItem("mine_lang", idioma); } catch (e) {}
     });
   });
 
