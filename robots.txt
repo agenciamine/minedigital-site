@@ -4,4 +4,4 @@ Allow: /
 # Painel de clientes — não deve aparecer em buscas
 Disallow: /resultados/
 
-Sitemap: https://www.minedigital.com.br/sitemap.xml
+Sitemap: https://minedigital.com.br/sitemap.xml
